@@ -1,0 +1,418 @@
+{
+  "_about": "Minimal Pro: POV hook -> slow-mo spine under voiceover with hierarchy captions -> payoff on drop -> beat montage -> strobe build -> 'soon.' Replace every src/in/out, word times and beats.",
+  "output": "reel.mp4",
+  "style": "minimal",
+  "duration": 24.9,
+  "beats": {
+    "b0": 10.12,
+    "bp": 0.48
+  },
+  "audio": {
+    "tracks": [
+      {
+        "file": "audio/hook_riser.wav"
+      },
+      {
+        "file": "audio/voiceover_music.mp3",
+        "delay": 2.4
+      }
+    ],
+    "fade_out": 1.2
+  },
+  "segments": [
+    {
+      "type": "clip",
+      "start": 0,
+      "end": 2.4,
+      "src": "clips/best_action.mp4",
+      "in": 17.4,
+      "out": 19.6,
+      "zoom": [
+        1.05,
+        1.09
+      ],
+      "cut_fx": false
+    },
+    {
+      "type": "clip",
+      "start": 2.4,
+      "end": 9.82,
+      "src": "clips/hero_60fps.mp4",
+      "in": 0.05,
+      "out": 5.6,
+      "brightness": 0.82,
+      "cut_fx": false,
+      "pulse": false
+    },
+    {
+      "type": "card",
+      "start": 9.82,
+      "end": "b:1"
+    },
+    {
+      "type": "clip",
+      "start": "b:1",
+      "end": "b:2",
+      "src": "clips/a.mp4",
+      "in": 0.6,
+      "out": 4.2
+    },
+    {
+      "type": "clip",
+      "start": "b:2",
+      "end": "b:3",
+      "src": "clips/b.mov",
+      "in": 2.6,
+      "out": 5.4
+    },
+    {
+      "type": "clip",
+      "start": "b:3",
+      "end": "b:5",
+      "src": "clips/c.mp4",
+      "in": 6.6,
+      "out": 8.0,
+      "curve": "ramp"
+    },
+    {
+      "type": "clip",
+      "start": "b:5",
+      "end": "b:8",
+      "src": "clips/d.mp4",
+      "in": 17.6,
+      "out": 19.6,
+      "curve": "ramp"
+    },
+    {
+      "type": "clip",
+      "start": "b:8",
+      "end": "b:12",
+      "src": "clips/e.mp4",
+      "in": 12.0,
+      "out": 15.2
+    },
+    {
+      "type": "strobe",
+      "start": "b:12",
+      "end": "b:20",
+      "sources": [
+        [
+          "clips/c.mp4",
+          7.5
+        ],
+        [
+          "clips/hero_60fps.mp4",
+          1.0
+        ],
+        [
+          "clips/d.mp4",
+          19.0
+        ],
+        [
+          "clips/b.mov",
+          4.5
+        ]
+      ],
+      "steps": [
+        [
+          "b:16",
+          0.24
+        ],
+        [
+          "b:20",
+          0.12
+        ]
+      ]
+    },
+    {
+      "type": "card",
+      "start": "b:20",
+      "end": 24.9
+    }
+  ],
+  "captions": [
+    {
+      "style": "pov",
+      "start": 0,
+      "end": 2.4,
+      "text": [
+        "POV: it's December and you're",
+        "still saying \u201cnext year\u201d"
+      ]
+    },
+    {
+      "style": "minimal",
+      "start": 2.4,
+      "end": 3.3,
+      "lines": [
+        [
+          [
+            "you",
+            "s",
+            2.4
+          ],
+          [
+            "throw",
+            "s",
+            2.6
+          ],
+          [
+            "an",
+            "s",
+            2.8
+          ]
+        ],
+        [
+          [
+            "Axe",
+            "h",
+            3.0
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "minimal",
+      "start": 3.3,
+      "end": 4.8,
+      "lines": [
+        [
+          [
+            "at",
+            "s",
+            3.3
+          ],
+          [
+            "a",
+            "s",
+            3.4
+          ],
+          [
+            "wooden",
+            "s",
+            3.5
+          ]
+        ],
+        [
+          [
+            "target",
+            "a",
+            3.9
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "minimal",
+      "start": 4.8,
+      "end": 6.0,
+      "lines": [
+        [
+          [
+            "it",
+            "s",
+            4.8
+          ],
+          [
+            "might",
+            "s",
+            5.0
+          ],
+          [
+            "get",
+            "s",
+            5.2
+          ]
+        ],
+        [
+          [
+            "Stuck.",
+            "hp",
+            5.5
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "minimal",
+      "start": 9.82,
+      "end": "b:1",
+      "center": true,
+      "y": 0.5,
+      "lines": [
+        [
+          [
+            "not",
+            "s",
+            9.82
+          ],
+          [
+            "a",
+            "s",
+            9.95
+          ]
+        ],
+        [
+          [
+            "Chance.",
+            "hp",
+            10.12
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "minimal",
+      "start": "b:1",
+      "end": "b:3",
+      "lines": [
+        [
+          [
+            "early",
+            "s",
+            "b:1.2"
+          ]
+        ],
+        [
+          [
+            "Mornings.",
+            "h",
+            "b:2"
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "minimal",
+      "start": "b:3",
+      "end": "b:8",
+      "lines": [
+        [
+          [
+            "late",
+            "s",
+            "b:3.2"
+          ]
+        ],
+        [
+          [
+            "nights.",
+            "a",
+            "b:4"
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "minimal",
+      "start": "b:8",
+      "end": "b:12",
+      "lines": [
+        [
+          [
+            "something's",
+            "s",
+            "b:8.2"
+          ]
+        ],
+        [
+          [
+            "Coming.",
+            "h",
+            "b:9"
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "minimal",
+      "start": "b:12",
+      "end": "b:20",
+      "center": true,
+      "y": 0.5,
+      "lines": [
+        [
+          [
+            "are",
+            "s",
+            "b:12.1"
+          ],
+          [
+            "you",
+            "s",
+            "b:13"
+          ]
+        ],
+        [
+          [
+            "Ready?",
+            "hp",
+            "b:14"
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "endcard",
+      "mode": "pair",
+      "start": "b:20",
+      "end": 24.9,
+      "text": "soon.",
+      "sub": "see you"
+    }
+  ],
+  "fx": [
+    {
+      "type": "whip",
+      "start": 2.1,
+      "end": 2.4
+    },
+    {
+      "type": "flash",
+      "at": 2.4,
+      "dur": 0.25,
+      "alpha": 1.0,
+      "color": [
+        255,
+        200,
+        220
+      ]
+    },
+    {
+      "type": "chroma",
+      "at": 5.5,
+      "dur": 0.2,
+      "px": 20
+    },
+    {
+      "type": "flash",
+      "at": 9.82,
+      "dur": 0.06,
+      "alpha": 0.6
+    },
+    {
+      "type": "fade",
+      "start": "b:0.75",
+      "end": "b:1",
+      "direction": "out",
+      "color": "white"
+    },
+    {
+      "type": "darken_ramp",
+      "start": "b:10.5",
+      "end": "b:12"
+    },
+    {
+      "type": "flash",
+      "at": "b:20",
+      "dur": 0.12,
+      "alpha": 1.0
+    },
+    {
+      "type": "fade",
+      "start": 24.3,
+      "end": 24.9,
+      "direction": "out"
+    }
+  ]
+}

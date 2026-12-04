@@ -1,0 +1,219 @@
+{
+  "_about": "Hype: flash-cut opener with big beat words, karaoke captions, beat pulse, letter-by-letter end title.",
+  "output": "hype.mp4",
+  "style": "hype",
+  "duration": 20,
+  "beats": {
+    "b0": 0.0,
+    "bp": 0.48
+  },
+  "audio": {
+    "tracks": [
+      {
+        "file": "audio/track.mp3"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "type": "strobe",
+      "start": 0,
+      "end": "b:4",
+      "sources": [
+        [
+          "clips/a.mp4",
+          1.0
+        ],
+        [
+          "clips/b.mp4",
+          1.4
+        ],
+        [
+          "clips/c.mp4",
+          7.4
+        ],
+        [
+          "clips/d.mp4",
+          3.2
+        ]
+      ],
+      "steps": [
+        [
+          "b:4",
+          0.24
+        ]
+      ],
+      "alt_bw": false,
+      "chroma": 0
+    },
+    {
+      "type": "clip",
+      "start": "b:4",
+      "end": "b:8",
+      "src": "clips/a.mp4",
+      "in": 0.5,
+      "out": 4.3
+    },
+    {
+      "type": "clip",
+      "start": "b:8",
+      "end": "b:12",
+      "src": "clips/c.mp4",
+      "in": 6.6,
+      "out": 8.4,
+      "curve": "ramp"
+    },
+    {
+      "type": "clip",
+      "start": "b:12",
+      "end": "b:16",
+      "src": "clips/d.mp4",
+      "in": 10.8,
+      "out": 13.2
+    },
+    {
+      "type": "clip",
+      "start": "b:16",
+      "end": "b:24",
+      "src": "clips/hero_60fps.mp4",
+      "in": 0.3,
+      "out": 2.2
+    },
+    {
+      "type": "strobe",
+      "start": "b:24",
+      "end": "b:32",
+      "sources": [
+        [
+          "clips/c.mp4",
+          7.5
+        ],
+        [
+          "clips/d.mp4",
+          19.0
+        ]
+      ],
+      "steps": [
+        [
+          "b:28",
+          0.24
+        ],
+        [
+          "b:32",
+          0.12
+        ]
+      ]
+    },
+    {
+      "type": "card",
+      "start": "b:32",
+      "end": 20
+    }
+  ],
+  "captions": [
+    {
+      "style": "bigword",
+      "start": 0,
+      "end": "b:4",
+      "words": [
+        [
+          "WHERE",
+          0
+        ],
+        [
+          "WILL",
+          "b:1"
+        ],
+        [
+          "YOU",
+          "b:2"
+        ],
+        [
+          "BE",
+          "b:3"
+        ]
+      ],
+      "color_last": false
+    },
+    {
+      "style": "karaoke",
+      "start": "b:4",
+      "end": "b:8",
+      "words": [
+        [
+          "BEFORE",
+          "b:4.2"
+        ],
+        [
+          "THE",
+          "b:4.7"
+        ],
+        [
+          "CITY",
+          "b:5.2"
+        ],
+        [
+          "WAKES",
+          "b:5.7"
+        ]
+      ]
+    },
+    {
+      "style": "karaoke",
+      "start": "b:8",
+      "end": "b:16",
+      "words": [
+        [
+          "THEN",
+          "b:8.2"
+        ],
+        [
+          "THE",
+          "b:8.7"
+        ],
+        [
+          "LIGHTS",
+          "b:9.2"
+        ],
+        [
+          "COME",
+          "b:9.7"
+        ],
+        [
+          "ON",
+          "b:10.2"
+        ]
+      ],
+      "red": [
+        "ON"
+      ]
+    },
+    {
+      "style": "endcard",
+      "mode": "letters",
+      "start": "b:32",
+      "end": 20,
+      "text": "YOUR TITLE",
+      "sub": "subtitle"
+    }
+  ],
+  "fx": [
+    {
+      "type": "shake",
+      "at": "b:9",
+      "dur": 0.3,
+      "amp": 24
+    },
+    {
+      "type": "flash",
+      "at": "b:32",
+      "dur": 0.12,
+      "alpha": 1
+    },
+    {
+      "type": "fade",
+      "start": 19.4,
+      "end": 20
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "_about": "Talking Head Pro / sermon clip: open on the strongest line, word-timed captions (generate with `reelkit transcribe --captions`), zoom cuts, B-roll inserts.",
+  "output": "sermon_clip.mp4",
+  "style": "talking",
+  "duration": 45,
+  "audio": {
+    "tracks": [
+      {
+        "file": "clips/sermon.mp4",
+        "start": 600.0
+      },
+      {
+        "file": "audio/soft_bed.mp3",
+        "volume": 0.12
+      }
+    ]
+  },
+  "segments": [
+    {
+      "type": "clip",
+      "start": 0,
+      "end": 6.2,
+      "src": "clips/sermon.mp4",
+      "in": 600.0,
+      "out": 606.2,
+      "zoom": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "type": "clip",
+      "start": 6.2,
+      "end": 12.8,
+      "src": "clips/sermon.mp4",
+      "in": 606.2,
+      "out": 612.8,
+      "zoom": [
+        1.15,
+        1.15
+      ],
+      "cut_fx": false
+    },
+    {
+      "type": "clip",
+      "start": 12.8,
+      "end": 16.0,
+      "src": "clips/broll_congregation.mp4",
+      "in": 3.0,
+      "out": 6.2
+    },
+    {
+      "type": "clip",
+      "start": 16.0,
+      "end": 45,
+      "src": "clips/sermon.mp4",
+      "in": 616.0,
+      "out": 645.0,
+      "cut_fx": false
+    }
+  ],
+  "captions": [
+    {
+      "_note": "Replace with output of: python -m reelkit transcribe clips/sermon_600-645.mp4 --captions caps.json",
+      "style": "minimal",
+      "start": 0,
+      "end": 2.0,
+      "lines": [
+        [
+          [
+            "you",
+            "s",
+            0.1
+          ],
+          [
+            "were",
+            "s",
+            0.3
+          ]
+        ],
+        [
+          [
+            "Chosen.",
+            "a",
+            0.6
+          ]
+        ]
+      ]
+    }
+  ],
+  "fx": [
+    {
+      "type": "fade",
+      "start": 44.3,
+      "end": 45
+    }
+  ]
+}

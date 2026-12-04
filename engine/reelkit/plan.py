@@ -1,0 +1,120 @@
+"""Auto-draft a timeline from raw clips (+ optional audio). The draft is a starting point: review, then edit the JSON."""
+import json, os
+from .analyze import analyze
+from . import audio as au
+
+def _caps_from_chapters(chapters, spans, accent_style="h"):
+    """chapters: ["early|Mornings.", "late|nights~"]  '~' suffix = serif italic accent, '!' = accent-colour hero."""
+    caps = []
+    for (s, e, b0, bp), ch in zip(spans, chapters):
+        small, hero = (ch.split("|") + [""])[:2] if "|" in ch else ("", ch)
+        st = "h"
+        if hero.endswith("~"): st, hero = "a", hero[:-1]
+        elif hero.endswith("!"): st, hero = "hp", hero[:-1]
+        lines = []
+        if small: lines.append([[w, "s", round(s + 0.1 + i * bp / 2, 3)] for i, w in enumerate(small.split())])
+        lines.append([[hero, st, round(s + bp, 3)]])
+        caps.append({"style": "minimal", "start": round(s, 3), "end": round(e, 3), "lines": lines})
+    return caps
+
+def draft(clips, out_json, audio=None, style="minimal", duration=24.0, hook=None, chapters=None,
+          end_text="soon.", end_sub="see you", build=True, bpm=125, workdir=None):
+    workdir = workdir or os.path.dirname(os.path.abspath(out_json))
+    rel = lambda p: os.path.relpath(os.path.abspath(p), workdir)
+    rep = analyze(clips, n=6)
+    pool = []   # (score, clip, t_in, t_out, tags, slowmo)
+    for r in rep:
+        for m in r["top_moments"]:
+            pool.append((m["score"], r["info"]["file"], m["t_in"], m["t_out"], m["tags"], r["info"]["slowmo_ok"], r["info"]["photo"]))
+    pool.sort(key=lambda p: -p[0])
+    if not pool: raise SystemExit("No usable moments found.")
+
+    hook_len = 2.4 if hook else 0.0
+    tracks = []
+    if audio:
+        d = au.describe(audio)
+        b0, bp = d["b0"] or 0.0, d["bp"] or 60 / bpm
+        drop = hook_len + b0
+        tracks.append({"file": rel(audio), "delay": hook_len})
+        duration = min(duration, hook_len + d["audible_until"] + 1.5)
+        beats = {"b0": round(drop, 3), "bp": bp}
+    else:
+        bp = 60 / bpm; drop = max(hook_len, 0.0)
+        synth = os.path.join(workdir, "synth_beat.wav")
+        au.synth_beat(synth, duration, bpm=bpm, drop=drop + 0.001, end=duration - 3.0)
+        tracks.append({"file": rel(synth)})
+        beats = {"b0": round(drop, 3), "bp": bp}
+    if hook:
+        hr = os.path.join(workdir, "hook_riser.wav"); au.hook_riser(hr, hook_len, bp); tracks.append({"file": rel(hr)})
+
+    segs, caps, fxs = [], [], []
+    T = lambda k: beats["b0"] + k * bp
+    end_start = duration - 3.0
+    # ---- hook
+    hook_pick = None
+    if hook:
+        best = next((p for p in pool if "impact" in p[4] and not p[6]), pool[0]); hook_pick = best
+        segs.append({"type": "clip", "start": 0, "end": hook_len, "src": rel(best[1]), "in": best[2],
+                     "out": round(best[2] + hook_len * 0.9, 3), "zoom": [1.05, 1.09], "cut_fx": False})
+        caps.append({"style": "pov", "start": 0, "end": hook_len, "text": hook if isinstance(hook, list) else [hook]})
+        fxs.append({"type": "whip", "start": round(hook_len - 0.3, 3), "end": hook_len})
+        fxs.append({"type": "flash", "at": hook_len, "dur": 0.25, "alpha": 1.0, "color": [255, 200, 220]})
+    # ---- montage on beats
+    pattern = [2, 1, 1, 2, 2, 1, 1, 2]
+    build_beats = 8 if build else 0
+    k, i, used = 0.0, 0, {}
+    mont_end_k = int((end_start - beats["b0"]) / bp) - build_beats
+    hero = next((p for p in pool if p[5] and not p[6]), None)
+    hero_k = mont_end_k - 4 if hero else None
+    order = []
+    clips_seen = set()
+    for p in pool:                      # every clip at least once, best first
+        if p[1] not in clips_seen: order.append(p); clips_seen.add(p[1])
+    order += [p for p in pool if p not in order]
+    if hook_pick in order:            # don't open the montage on the same moment as the hook
+        order.remove(hook_pick); order.append(hook_pick)
+    spans = []
+    while k < (hero_k if hero_k else mont_end_k):
+        n = pattern[i % len(pattern)]
+        n = min(n, (hero_k if hero_k else mont_end_k) - k)
+        if n <= 0: break
+        p = order[i % len(order)]; i += 1
+        dur = n * bp
+        curve = "ramp" if "impact" in p[4] and n >= 2 else "lin"
+        src_len = dur * (1.6 if curve == "ramp" else 1.0)
+        seg = {"type": "photo" if p[6] else "clip", "start": round(T(k), 3), "end": round(T(k + n), 3),
+               "src": rel(p[1]), "in": p[2], "out": round(p[2] + src_len, 3), "curve": curve}
+        if p[6]: seg["kenburns"] = "in" if i % 2 else "out"
+        segs.append(seg); k += n
+    if hero:
+        segs.append({"type": "clip", "start": round(T(hero_k), 3), "end": round(T(hero_k + 4), 3), "src": rel(hero[1]),
+                     "in": hero[2], "out": round(hero[2] + 4 * bp * 0.5, 3), "brightness": 0.95})
+        fxs.append({"type": "darken_ramp", "start": round(T(hero_k + 2.5), 3), "end": round(T(hero_k + 4), 3)})
+        k = hero_k + 4
+    # chapter caption spans: split montage into len(chapters) parts
+    if chapters:
+        mstart, mend = T(0), T(k)
+        n = len(chapters); step = (mend - mstart) / n
+        spans = [(mstart + j * step, mstart + (j + 1) * step, beats["b0"], bp) for j in range(n)]
+        caps += _caps_from_chapters(chapters, spans)
+    # ---- build (strobe)
+    if build:
+        srcs = [[rel(p[1]), p[2] + 0.3] for p in order[:12] if not p[6]] or [[rel(order[0][1]), order[0][2]]]
+        segs.append({"type": "strobe", "start": round(T(k), 3), "end": round(end_start, 3), "sources": srcs,
+                     "steps": [[round(T(k + 4), 3), bp / 2], [round(end_start, 3), bp / 4]]})
+        caps.append({"style": "minimal", "start": round(T(k), 3), "end": round(end_start, 3), "center": True, "y": 0.5,
+                     "lines": [[["are", "s", round(T(k) + 0.05, 3)], ["you", "s", round(T(k + 1), 3)]],
+                               [["Ready?", "hp", round(T(k + 2), 3)]]]})
+    # ---- end card
+    segs.append({"type": "card", "start": round(end_start, 3), "end": duration, "color": "black"})
+    caps.append({"style": "endcard", "mode": "pair", "start": round(end_start, 3), "end": duration,
+                 "text": end_text, "sub": end_sub})
+    fxs.append({"type": "flash", "at": round(end_start, 3), "dur": 0.12, "alpha": 1.0})
+    fxs.append({"type": "fade", "start": round(duration - 0.6, 3), "end": duration, "direction": "out"})
+
+    spec = {"output": "reel.mp4", "style": style, "duration": round(duration, 3), "beats": beats,
+            "audio": {"tracks": tracks, "fade_out": 1.2}, "segments": segs, "captions": caps, "fx": fxs,
+            "_analysis": [{"file": rel(r["info"]["file"]), "overall": r["overall"],
+                           "top": [(m["t_in"], m["score"], m["tags"]) for m in r["top_moments"]]} for r in rep]}
+    with open(out_json, "w") as f: json.dump(spec, f, indent=2)
+    return spec

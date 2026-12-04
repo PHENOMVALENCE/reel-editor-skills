@@ -1,0 +1,223 @@
+{
+  "_about": "Warm Worship Sunday recap: peak-moment hook, dissolves + light leaks, scripture card, gentle captions, 'see you Sunday.'",
+  "output": "sunday_recap.mp4",
+  "style": "worship",
+  "duration": 30,
+  "beats": {
+    "b0": 0.0,
+    "bp": 0.75
+  },
+  "audio": {
+    "tracks": [
+      {
+        "file": "audio/worship_instrumental.mp3"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "type": "clip",
+      "start": 0,
+      "end": "b:4",
+      "src": "clips/hands_raised.mp4",
+      "in": 12.0,
+      "out": 15.0,
+      "zoom": [
+        1.0,
+        1.05
+      ],
+      "cut_fx": false
+    },
+    {
+      "type": "clip",
+      "start": "b:4",
+      "end": "b:8",
+      "src": "clips/arrival.mp4",
+      "in": 2.0,
+      "out": 5.0
+    },
+    {
+      "type": "clip",
+      "start": "b:8",
+      "end": "b:12",
+      "src": "clips/choir.mp4",
+      "in": 30.0,
+      "out": 33.0
+    },
+    {
+      "type": "clip",
+      "start": "b:12",
+      "end": "b:18",
+      "src": "clips/preacher.mp4",
+      "in": 640.0,
+      "out": 644.5,
+      "brightness": 0.85
+    },
+    {
+      "type": "clip",
+      "start": "b:18",
+      "end": "b:22",
+      "src": "clips/fellowship.mp4",
+      "in": 5.0,
+      "out": 8.0
+    },
+    {
+      "type": "clip",
+      "start": "b:22",
+      "end": "b:26",
+      "src": "clips/baptism.mp4",
+      "in": 1.0,
+      "out": 4.0
+    },
+    {
+      "type": "photo",
+      "start": "b:26",
+      "end": "b:32",
+      "src": "photos/church_front.jpg",
+      "kenburns": "out",
+      "brightness": 0.8
+    },
+    {
+      "type": "card",
+      "start": "b:32",
+      "end": 30,
+      "color": "black"
+    }
+  ],
+  "captions": [
+    {
+      "style": "pov",
+      "start": 0,
+      "end": "b:4",
+      "text": [
+        "POV: Sunday hit different"
+      ]
+    },
+    {
+      "style": "minimal",
+      "start": "b:4",
+      "end": "b:8",
+      "lines": [
+        [
+          [
+            "we",
+            "s",
+            "b:4.3"
+          ]
+        ],
+        [
+          [
+            "gather.",
+            "a",
+            "b:5"
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "minimal",
+      "start": "b:8",
+      "end": "b:12",
+      "lines": [
+        [
+          [
+            "we",
+            "s",
+            "b:8.3"
+          ]
+        ],
+        [
+          [
+            "Worship.",
+            "h",
+            "b:9"
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "scripture",
+      "start": "b:12",
+      "end": "b:18",
+      "text": [
+        "\u201cFor God so loved",
+        "the world\u201d"
+      ],
+      "ref": "John 3:16",
+      "y": 0.62
+    },
+    {
+      "style": "minimal",
+      "start": "b:18",
+      "end": "b:26",
+      "lines": [
+        [
+          [
+            "we",
+            "s",
+            "b:18.3"
+          ]
+        ],
+        [
+          [
+            "belong.",
+            "a",
+            "b:19"
+          ]
+        ]
+      ]
+    },
+    {
+      "style": "endcard",
+      "mode": "pair",
+      "start": "b:32",
+      "end": 30,
+      "text": "Sunday.",
+      "sub": "see you"
+    }
+  ],
+  "fx": [
+    {
+      "type": "dissolve",
+      "start": "b:4",
+      "end": "b:4.8"
+    },
+    {
+      "type": "light_leak",
+      "start": "b:7.5",
+      "end": "b:9"
+    },
+    {
+      "type": "dissolve",
+      "start": "b:12",
+      "end": "b:12.8"
+    },
+    {
+      "type": "bloom",
+      "start": "b:8",
+      "end": "b:12",
+      "strength": 0.3
+    },
+    {
+      "type": "light_leak",
+      "start": "b:21.5",
+      "end": "b:23"
+    },
+    {
+      "type": "dissolve",
+      "start": "b:26",
+      "end": "b:27"
+    },
+    {
+      "type": "fade",
+      "start": "b:31.4",
+      "end": "b:32",
+      "direction": "out"
+    },
+    {
+      "type": "fade",
+      "start": 29.3,
+      "end": 30
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.reelkit_cache/
+__pycache__/
+*.pyc
+sheets/
+*_preview.jpg
+*.mp4
+*.mov
+*.wav
+!templates/**
+.DS_Store
