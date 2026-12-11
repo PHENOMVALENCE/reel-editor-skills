@@ -26,7 +26,7 @@ If fonts are missing, run `bash $REPO/scripts/setup.sh` (it downloads Google Fon
 2. **Analyse the clips** (skill: `clip-analyst`):
    `python -m reelkit analyze <clips> --sheets sheets/ --json report.json`, then look at the sheets yourself. Pick the hero, impact and establishing shots and drop dead footage.
 3. **Audio** (skill: `audio-director`). Choose or compare tracks (`reelkit audio`), get the beat grid (`reelkit beats`), transcribe the voice (`reelkit transcribe --captions`), or synthesize a beat (`reelkit synth`).
-4. **Choose a style** (`docs/11-styles-by-content.md`): minimal (default), teaser, hype, worship or talking. Start from the matching file in `templates/`.
+4. **Choose a style** (`docs/11-styles-by-content.md`): minimal (default), teaser, hype, worship, talking, series/lookbook or quote overlay. Set the mood with lighting looks if it helps (`lighting-looks`). Start from the matching file in `templates/`.
 5. **Write the hook** (skill: `hook-writer`).
 6. **Draft the timeline:** `python -m reelkit draft <clips> --out timeline.json [--audio a.mp3] --hook "line 1" "line 2" --chapters "early|Mornings." "late|nights~" "no days|Off!"`. Or adapt a template.
 7. **Refine the JSON.** Put cuts on beats (`"b:k"`). Use speed ramps on impacts, the 60fps hero shot in slow motion, and every clip at least once.
@@ -42,6 +42,8 @@ If fonts are missing, run `bash $REPO/scripts/setup.sh` (it downloads Google Fon
 | Any raw clips + music | this skill + reelkit |
 | Long service, sermon or livestream | `church-reels` / `talking-head`, plus claude-shorts if installed (`docs/13-toolkit.md`) |
 | Someone talking to camera | `talking-head` (ghost-editor if installed) |
+| Relighting, mood looks, or an "N looks" series | `lighting-looks` (`reelkit lookbook` / `series`) |
+| A quote over footage | `templates/quote-overlay.json` (`quote` caption + `overlay` fx) |
 | A metaphor or graphic scene | `motion-fx` (PIL motion graphics) or Higgsfield if connected |
 | "Make it look like this reel" | `clip-analyst` on the reference: contact sheet with timestamps, caption timings, beat grid; then copy its structure and style |
 
@@ -52,4 +54,4 @@ If fonts are missing, run `bash $REPO/scripts/setup.sh` (it downloads Google Fon
 4. Rebuild that structure with the user's own footage. Never use the reference's footage.
 
 ## Docs map
-`docs/01-workflow` · `02-hooks-and-story` · `03-audio` · `04-clip-adjustments` · `05-color-and-look` · `06-captions-and-typography` · `07-animation-and-easing` · `08-transitions` · `09-effects` · `10-motion-graphics` · `11-styles-by-content` · `12-delivery` · `13-toolkit` · `14-pipeline-architecture` (timeline schema) · `15-checklists`
+`docs/01-workflow` · `02-hooks-and-story` · `03-audio` · `04-clip-adjustments` · `05-color-and-look` · `06-captions-and-typography` · `07-animation-and-easing` · `08-transitions` · `09-effects` · `10-motion-graphics` · `11-styles-by-content` · `12-delivery` · `13-toolkit` · `14-pipeline-architecture` (timeline schema) · `15-checklists` · `16-lighting`

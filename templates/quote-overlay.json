@@ -1,0 +1,74 @@
+{
+  "_about": "Quote over dark overlay: footage visible 'from afar' under a black overlay, a centred quote in Inter Bold (IG/TikTok classic look), soft dissolve between clips. Sound added in-app.",
+  "output": "quote_reel.mp4",
+  "style": "minimal",
+  "grade": "house",
+  "duration": 14,
+  "segments": [
+    {
+      "type": "clip",
+      "start": 0,
+      "end": 7.0,
+      "src": "clips/a.mp4",
+      "in": 0.0,
+      "out": 7.0,
+      "zoom": [
+        1.0,
+        1.06
+      ],
+      "saturation": 0.85,
+      "cut_fx": false
+    },
+    {
+      "type": "clip",
+      "start": 7.0,
+      "end": 14,
+      "src": "clips/b.mov",
+      "in": 0.4,
+      "out": 7.4,
+      "zoom": [
+        1.06,
+        1.0
+      ],
+      "saturation": 0.8,
+      "cut_fx": false
+    }
+  ],
+  "captions": [
+    {
+      "style": "quote",
+      "start": 0,
+      "end": 14,
+      "size": 64,
+      "max_w": 0.78,
+      "delay": 0.1,
+      "stagger": 0.14,
+      "fade_in": 0.7,
+      "text": [
+        "Even if it doesn't go as we",
+        "planned, we shall still kneel",
+        "down and thank God for",
+        "the gift of life."
+      ]
+    }
+  ],
+  "fx": [
+    {
+      "type": "dissolve",
+      "start": 7.0,
+      "end": 7.8
+    },
+    {
+      "type": "overlay",
+      "start": 0,
+      "end": 7.0,
+      "alpha": 0.52
+    },
+    {
+      "type": "overlay",
+      "start": 7.0,
+      "end": 14,
+      "alpha": 0.7
+    }
+  ]
+}

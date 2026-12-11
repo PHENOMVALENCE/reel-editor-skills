@@ -17,5 +17,6 @@
 | 13 | [Toolkit](13-toolkit.md) | reelkit + ghost-editor, ffmpeg-skill, claude-shorts, OpenMontage, Higgsfield |
 | 14 | [Pipeline architecture](14-pipeline-architecture.md) | Engine design, CLI, full **timeline JSON schema** |
 | 15 | [Checklists](15-checklists.md) | Intake → final QA, common mistakes → fixes |
+| 16 | [Lighting](16-lighting.md) | 24 lighting looks (shoot it / relight in post), mood picker, the 'N looks' series format |
 
 Background: [../research/findings.md](../research/findings.md).

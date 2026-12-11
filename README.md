@@ -30,6 +30,7 @@ To make the skills available everywhere without mentioning the repo, see **[SETU
 | 🪝 **Hooks** | POV text hooks with a whip-out, question → payoff on the drop, flash-cut openers, glimpses, start-on-the-peak, story arcs and chapter captions |
 | 🔤 **Motion captions** | Minimal-pro hierarchy (small words + hero word + pink serif accent, blur-in, punch-in), hype karaoke, big beat words, stacked statements, scripture cards, flicker, letter-by-letter and pair end cards |
 | ✨ **Transitions and FX** | Zoom settle, flash and chroma cuts, whip, flash to white, dissolves, light leaks, bloom, strobe builds, shake, beat pulse, glitch, grain, darken ramps, glimpses |
+| 💡 **Lighting** | 24 looks relit in post (spotlight, Rembrandt, rim, neon, golden hour, noir, silhouette…), a lookbook sheet on your own footage, one-command "N looks" series reels with numbered labels |
 | 🧩 **Motion graphics** | PIL-drawn animated scenes (targets, flying objects, shockwaves, kinetic titles), plus a guide to generated motion graphics |
 | ⛪ **Church** | Sunday recaps, sermon clips from long services, worship moments, testimonies: warm grade, scripture, respectful defaults |
 | 📦 **Delivery** | Preview stills, ffprobe checks, loudness, safe zones, platform versions, cover frames |
@@ -47,6 +48,9 @@ python -m reelkit draft my_clips/* --out timeline.json \
   --chapters "early|Mornings." "late|nights~" "no days|Off!"     # auto-draft on the beat
 python -m reelkit preview timeline.json 1 3 6 9 12 15 18 21      # check stills
 python -m reelkit render timeline.json --out reel.mp4            # 1080×1920, 30fps, −14 LUFS
+
+python -m reelkit lookbook clip.mp4 looks.jpg --center 0.5 0.3  # all 24 lighting looks on your frame
+python -m reelkit series clip.mp4 --out series.json --audio song.mp3   # '24 lighting setups' reel
 ```
 
 Chapter syntax: `"small words|Hero"`. Ending the hero with `~` gives the pink serif italic accent; ending it with `!` gives an accent-coloured hero.
@@ -66,9 +70,10 @@ reel-editor-skills/
 │   ├── hook-writer/           ← hooks, story arcs, chapter and end lines
 │   ├── church-reels/          ← church formats, sermon clipping, respect rules
 │   ├── talking-head/          ← someone talking to camera, takes, zoom cuts, B-roll
+│   ├── lighting-looks/        ← 24 lighting looks, relighting, the 'N looks' series format
 │   └── reel-delivery/         ← QA, loudness, versions, hand-off
-├── docs/                      ← knowledge base (01–15), see docs/README.md
-├── engine/reelkit/            ← python engine (analyze, audio, plan, render, text, fx)
+├── docs/                      ← knowledge base (01–16), see docs/README.md
+├── engine/reelkit/            ← python engine (analyze, audio, plan, render, text, fx, light)
 ├── templates/                 ← ready timelines per style (minimal, teaser, hype, church, talking)
 ├── fonts/                     ← bundled OFL fonts (Archivo Black, Montserrat, Lora, Anton, Inter)
 ├── scripts/                   ← setup.sh, install-skills.sh
@@ -84,6 +89,8 @@ reel-editor-skills/
 | **Hype** | Flash-cut opener, big beat words, karaoke, red accent | `templates/hype-highlights.json` |
 | **Warm Worship** | Dissolves, light leaks, bloom, scripture, gold accent | `templates/church-sunday-recap.json` |
 | **Talking Head Pro** | Zoom cuts, word-timed captions, B-roll | `templates/talking-head-sermon-clip.json` |
+| **Series / Lookbook** | One take relit 12–24 ways on the beat, numbered labels | `templates/lighting-series.json` |
+| **Quote overlay** | Dark overlay, centred quote, soft dissolve | `templates/quote-overlay.json` |
 
 ## Principles
 1. **The hook decides.** Frame 1 shows motion or a bold line, never a logo.

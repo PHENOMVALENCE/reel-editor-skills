@@ -37,6 +37,7 @@ FONT_FILES = {
     "small": ["Montserrat[wght].ttf", "Montserrat-SemiBold.ttf", "Montserrat-VariableFont_wght.ttf"],
     "italic": ["Lora-Italic-Variable.ttf", "Lora-Italic[wght].ttf", "Lora-BoldItalic.ttf"],
     "impact": ["Anton-Regular.ttf"],
+    "quote": ["Inter-Bold.otf", "Inter[opsz,wght].ttf", "Inter-Bold.ttf"],
     "ui": ["Inter-Bold.otf", "Inter-Bold.ttf", "Inter[opsz,wght].ttf", "DejaVuSans-Bold.ttf"],
     "thin": ["Inter-ExtraLight.otf", "Inter-ExtraLight.ttf", "Inter[opsz,wght].ttf", "Montserrat[wght].ttf", "DejaVuSans.ttf"],
 }

@@ -118,3 +118,54 @@ def draft(clips, out_json, audio=None, style="minimal", duration=24.0, hook=None
                            "top": [(m["t_in"], m["score"], m["tags"]) for m in r["top_moments"]]} for r in rep]}
     with open(out_json, "w") as f: json.dump(spec, f, indent=2)
     return spec
+
+
+def series(clip, out_json, looks=None, per=None, src_start=0.0, center=(0.5, 0.33), audio=None,
+           outro=0.0, outro_captions=None, end_card=True, labels=None, workdir=None):
+    """'N looks' series reel (e.g. 24 lighting setups): one continuous clip, a new look every `per` seconds
+    (or every beat of `audio`), numbered series label on each, optional plain outro with captions, dark end card.
+    looks: list of light-look names (see reelkit.light.ORDER). labels: optional custom titles (same length)."""
+    from .light import ORDER, LOOKS
+    from .analyze import probe
+    workdir = workdir or os.path.dirname(os.path.abspath(out_json))
+    rel = lambda p: os.path.relpath(os.path.abspath(p), workdir)
+    looks = looks or ORDER
+    tracks, beats = [], None
+    if audio:
+        d = au.describe(audio)
+        per = per or (d["bp"] if d["bp"] and d["bp"] > 0.5 else (d["bp"] or 0.5) * 2)
+        beats = {"b0": 0.0, "bp": per}
+        tracks.append({"file": rel(audio), "start": d["b0"] or 0.0})
+    per = per or 0.86
+    info = probe(clip)
+    segs, caps = [], []
+    t = 0.0
+    for i, name in enumerate(looks):
+        segs.append({"type": "clip", "start": round(t, 3), "end": round(t + per, 3), "src": rel(clip),
+                     "in": round(src_start + t, 3), "out": round(src_start + t + per, 3), "cut_fx": False,
+                     "light": {"look": name, "center": list(center)}})
+        caps.append({"style": "series_label", "start": round(t, 3), "end": round(t + per, 3), "index": i + 1,
+                     "total": len(looks), "title": (labels[i] if labels else LOOKS[name]["label"])})
+        t += per
+    if outro:
+        segs.append({"type": "clip", "start": round(t, 3), "end": round(t + outro, 3), "src": rel(clip),
+                     "in": round(src_start + t, 3), "out": round(src_start + t + outro, 3), "cut_fx": False})
+        for c in (outro_captions or []):        # [[text, start_offset, end_offset], ...]
+            caps.append({"style": "quote", "start": round(t + c[1], 3), "end": round(t + c[2], 3), "text": [c[0]],
+                         "size": 92, "y": 0.56, "fade_in": 0.15, "stagger": 0})
+        t += outro
+    fxs = []
+    if end_card:
+        segs.append({"type": "clip", "start": round(t, 3), "end": round(t + 2.5, 3), "src": rel(clip),
+                     "in": round(src_start + t, 3), "out": round(src_start + t + 2.5, 3), "cut_fx": False})
+        fxs.append({"type": "overlay", "start": round(t, 3), "end": round(t + 2.5, 3), "alpha": 0.72})
+        caps.append({"style": "endcard", "mode": "pair", "start": round(t, 3), "end": round(t + 2.5, 3),
+                     "text": "soon.", "sub": "see you"})
+        t += 2.5
+    t = min(t, info["duration"] - src_start) if info["duration"] else t
+    spec = {"output": "series.mp4", "style": "minimal", "grade": "none", "duration": round(t, 3),
+            "subject": list(center), "options": {"pulse": 0, "punch": 0},
+            "audio": {"tracks": tracks} if tracks else {}, "segments": segs, "captions": caps, "fx": fxs}
+    if beats: spec["beats"] = beats
+    with open(out_json, "w") as f: json.dump(spec, f, indent=2)
+    return spec

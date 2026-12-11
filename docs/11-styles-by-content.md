@@ -88,6 +88,27 @@ Pick one style per reel. Each style is a bundle of hook, captions, transitions, 
 | Transitions | Hard cuts, a few whip pans, match cuts between activities |
 | Effects | Speed-ups for routine, slow motion for moments |
 
+## Series / lookbook ("N looks")
+
+*Reference: the 24-lighting-setups reel.*
+
+| | |
+|---|---|
+| Source | One locked-off take of the subject talking or gesturing |
+| Structure | A new look on every beat (about 0.86s), hard cuts, 12–24 looks → outro with big centred words → dark end card |
+| Labels | `series_label`: small "01 / 24" over a large uppercase letter-spaced title, top-left |
+| Variables | Lighting (`light` looks), outfits, locations, grades, times of day |
+| Build | `python -m reelkit series clip.mp4 --out series.json --audio song.mp3` (see docs/16) |
+
+## Quote over dark overlay
+
+| | |
+|---|---|
+| Look | Footage under a black overlay (alpha 0.5–0.7, so it's still visible "from afar"), a centred quote in Inter Bold (the IG/TikTok classic font), white with a soft shadow |
+| Motion | Lines blur in one after another (0.7s, staggered 0.14s), slow 1.00 → 1.06 push, soft dissolve between clips |
+| Audio | Usually added in-app |
+| Template | `templates/quote-overlay.json` |
+
 ## Choosing a style quickly
 
 ```
@@ -97,4 +118,6 @@ Is it sports or action highlights?       → Hype (or Minimal Pro if a classy lo
 Is it church or worship?                 → Warm Worship
 Is someone talking to camera?            → Talking Head Pro
 Is it daily life or a routine?           → Day-in-the-life
+One take, showing many versions of it?   → Series / lookbook
+A quote or message to read?              → Quote over dark overlay
 ```

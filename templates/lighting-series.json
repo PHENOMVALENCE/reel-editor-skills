@@ -1,0 +1,315 @@
+{
+  "_about": "Lighting series ('24 looks'): one locked-off clip relit on every beat with numbered labels, outro captions, dark end card. Generate a fresh one with: python -m reelkit series clip.mp4 --out series.json --center X Y [--audio song.mp3]",
+  "output": "lighting_series.mp4",
+  "style": "minimal",
+  "grade": "none",
+  "duration": 14.5,
+  "subject": [
+    0.5,
+    0.3
+  ],
+  "options": {
+    "pulse": 0,
+    "punch": 0
+  },
+  "audio": {
+    "tracks": [
+      {
+        "file": "audio/song.mp3"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "type": "clip",
+      "start": 0.0,
+      "end": 0.86,
+      "src": "clips/talking.mp4",
+      "in": 0.0,
+      "out": 0.86,
+      "cut_fx": false,
+      "light": {
+        "look": "spotlight"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 0.86,
+      "end": 1.72,
+      "src": "clips/talking.mp4",
+      "in": 0.86,
+      "out": 1.72,
+      "cut_fx": false,
+      "light": {
+        "look": "backlight"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 1.72,
+      "end": 2.58,
+      "src": "clips/talking.mp4",
+      "in": 1.72,
+      "out": 2.58,
+      "cut_fx": false,
+      "light": {
+        "look": "rim"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 2.58,
+      "end": 3.44,
+      "src": "clips/talking.mp4",
+      "in": 2.58,
+      "out": 3.44,
+      "cut_fx": false,
+      "light": {
+        "look": "rembrandt"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 3.44,
+      "end": 4.3,
+      "src": "clips/talking.mp4",
+      "in": 3.44,
+      "out": 4.3,
+      "cut_fx": false,
+      "light": {
+        "look": "butterfly"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 4.3,
+      "end": 5.16,
+      "src": "clips/talking.mp4",
+      "in": 4.3,
+      "out": 5.16,
+      "cut_fx": false,
+      "light": {
+        "look": "moonlight"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 5.16,
+      "end": 6.02,
+      "src": "clips/talking.mp4",
+      "in": 5.16,
+      "out": 6.02,
+      "cut_fx": false,
+      "light": {
+        "look": "flashlight"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 6.02,
+      "end": 6.88,
+      "src": "clips/talking.mp4",
+      "in": 6.02,
+      "out": 6.88,
+      "cut_fx": false,
+      "light": {
+        "look": "golden"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 6.88,
+      "end": 7.74,
+      "src": "clips/talking.mp4",
+      "in": 6.88,
+      "out": 7.74,
+      "cut_fx": false,
+      "light": {
+        "look": "neon"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 7.74,
+      "end": 8.6,
+      "src": "clips/talking.mp4",
+      "in": 7.74,
+      "out": 8.6,
+      "cut_fx": false,
+      "light": {
+        "look": "filtered"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 8.6,
+      "end": 9.46,
+      "src": "clips/talking.mp4",
+      "in": 8.6,
+      "out": 9.46,
+      "cut_fx": false,
+      "light": {
+        "look": "noir"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 9.46,
+      "end": 10.32,
+      "src": "clips/talking.mp4",
+      "in": 9.46,
+      "out": 10.32,
+      "cut_fx": false,
+      "light": {
+        "look": "silhouette"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 10.32,
+      "end": 14.5,
+      "src": "clips/talking.mp4",
+      "in": 10.32,
+      "out": 14.5,
+      "cut_fx": false
+    }
+  ],
+  "captions": [
+    {
+      "style": "series_label",
+      "start": 0.0,
+      "end": 0.86,
+      "index": 1,
+      "total": 12,
+      "title": "SPOTLIGHT"
+    },
+    {
+      "style": "series_label",
+      "start": 0.86,
+      "end": 1.72,
+      "index": 2,
+      "total": 12,
+      "title": "BACKLIGHT"
+    },
+    {
+      "style": "series_label",
+      "start": 1.72,
+      "end": 2.58,
+      "index": 3,
+      "total": 12,
+      "title": "RIM LIGHT"
+    },
+    {
+      "style": "series_label",
+      "start": 2.58,
+      "end": 3.44,
+      "index": 4,
+      "total": 12,
+      "title": "REMBRANDT"
+    },
+    {
+      "style": "series_label",
+      "start": 3.44,
+      "end": 4.3,
+      "index": 5,
+      "total": 12,
+      "title": "BUTTERFLY"
+    },
+    {
+      "style": "series_label",
+      "start": 4.3,
+      "end": 5.16,
+      "index": 6,
+      "total": 12,
+      "title": "MOONLIGHT"
+    },
+    {
+      "style": "series_label",
+      "start": 5.16,
+      "end": 6.02,
+      "index": 7,
+      "total": 12,
+      "title": "FLASHLIGHT"
+    },
+    {
+      "style": "series_label",
+      "start": 6.02,
+      "end": 6.88,
+      "index": 8,
+      "total": 12,
+      "title": "GOLDEN HOUR"
+    },
+    {
+      "style": "series_label",
+      "start": 6.88,
+      "end": 7.74,
+      "index": 9,
+      "total": 12,
+      "title": "NE\u00d3N"
+    },
+    {
+      "style": "series_label",
+      "start": 7.74,
+      "end": 8.6,
+      "index": 10,
+      "total": 12,
+      "title": "FILTRADA"
+    },
+    {
+      "style": "series_label",
+      "start": 8.6,
+      "end": 9.46,
+      "index": 11,
+      "total": 12,
+      "title": "NOIR"
+    },
+    {
+      "style": "series_label",
+      "start": 9.46,
+      "end": 10.32,
+      "index": 12,
+      "total": 12,
+      "title": "SILUETA"
+    },
+    {
+      "style": "quote",
+      "start": 10.6,
+      "end": 11.6,
+      "text": [
+        "all of these"
+      ],
+      "size": 92,
+      "y": 0.56,
+      "fade_in": 0.15
+    },
+    {
+      "style": "quote",
+      "start": 11.6,
+      "end": 12.6,
+      "text": [
+        "were the"
+      ],
+      "size": 92,
+      "y": 0.56,
+      "fade_in": 0.15
+    },
+    {
+      "style": "quote",
+      "start": 12.6,
+      "end": 13.6,
+      "text": [
+        "same light."
+      ],
+      "size": 92,
+      "y": 0.56,
+      "fade_in": 0.15
+    }
+  ],
+  "fx": [
+    {
+      "type": "fade",
+      "start": 13.9,
+      "end": 14.5
+    }
+  ]
+}

@@ -17,6 +17,16 @@ These notes come from reference reels analysed frame by frame, from approved edi
 3. **The creator's own football clips.** Night five-a-side games, solo drills, a 60fps low-angle walk-in, dawn beach workouts, a bridge run.
    - Lessons: 60fps footage is the hero; shaky phone tails need trimming; burned-in handles need blurring.
 
+4. **"24 lighting setups" series reel** (one talking take relit 24 ways). Studied frame by frame:
+   - A new look every 0.86s on the beat, about 21s for all 24.
+   - Labels "01 / 24" plus an uppercase tracked title at the top-left.
+   - Order: spotlight, backlight, rim light, Rembrandt, butterfly, moonlight, flashlight, screen light, hard light, soft light, golden hour, blue hour, neon, projector, top light, side light, fluorescent, incandescent, uplight, low key, high key, filtered, noir, silhouette.
+   - Then a 6s talking outro with one- or two-word centred captions, then a dark end card with a centred logo.
+   - Lesson: **a constant subject with one variable per beat** is a strong, repeatable format. See docs/16.
+5. **Quote reel** (centred quote over dark footage, IG classic font). Lessons:
+   - A black overlay at about 0.5–0.7 keeps the footage readable "from afar" while the words carry the post.
+   - Inter Bold is the closest free match to the platform's classic text font.
+
 ## What current short-form guidance says
 
 **Hooks and the first seconds**

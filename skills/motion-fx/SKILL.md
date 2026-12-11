@@ -23,6 +23,10 @@ Every effect should mark a moment: **one transition family and one signature eff
 | Church section change | `dissolve` (0.8 beat), `light_leak` (gold), `bloom` on stage lights |
 | Teaser | `grain` over everything (style `teaser` does this) |
 
+## Lighting and overlay
+- `"light": {"look": "golden", "strength": 0.7}` on a segment relights it (24 looks, `docs/16-lighting.md`, skill `lighting-looks`).
+- `overlay` fx: a dark layer under the text (alpha 0.5–0.7), for quote reels and end cards.
+
 ## Segment-level motion
 - **Speed ramp:** `"curve":"ramp"` (fast, then slow motion through the impact). Also `slowfast`, `fastslow`, `bullet`.
 - **Slow motion:** with a 60fps source, set `out - in = 0.5–0.75 × (end - start)`.

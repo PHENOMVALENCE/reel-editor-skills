@@ -15,7 +15,7 @@ def font(role, size, weight=None):
         pass
     return f
 
-ROLE = {"s": ("small", 600), "h": ("hero", None), "hp": ("hero", None), "a": ("italic", 700),
+ROLE = {"quote": ("quote", None), "s": ("small", 600), "h": ("hero", None), "hp": ("hero", None), "a": ("italic", 700),
         "imp": ("impact", None), "ui": ("ui", None), "thin": ("thin", 200)}
 SIZE = {"s": 50, "h": 160, "hp": 160, "a": 175}
 
@@ -202,8 +202,62 @@ def endcard(img, cap, t, accent):
                       "lines": [[[cap.get("sub", "see you"), "s", cap["start"] + 0.3]],
                                 [[cap["text"], "a", cap["start"] + 0.7]]]}, t, accent)
 
+# ------------------------------------------------------------------ quote (centre) -------
+def quote(img, cap, t, accent):
+    """Centred quote block (TikTok/IG 'Classic' look: Inter Bold, white, soft shadow).
+    cap: {start,end,text: str | [lines], size?:78, y?:0.5, max_w?:0.8, line_h?:1.18, stagger?:0.12, fade_in?:0.6, fade_out?:0}"""
+    if not (cap["start"] <= t < cap["end"]): return
+    size = cap.get("size", 78); f = font("quote", size)
+    lines = cap["text"]
+    if isinstance(lines, str):          # auto-wrap to max width
+        words, lines, cur = lines.split(), [], ""
+        for w in words:
+            trial = (cur + " " + w).strip()
+            if cur and text_w(trial, f) > W * cap.get("max_w", 0.8): lines.append(cur); cur = w
+            else: cur = trial
+        if cur: lines.append(cur)
+    lh = size * cap.get("line_h", 1.18)
+    y0 = H * cap.get("y", 0.5) - (len(lines) - 1) * lh / 2
+    fo = cap.get("fade_out", 0)
+    out = clamp((cap["end"] - t) / fo) if fo else 1.0
+    for i, ln in enumerate(lines):
+        ti = cap["start"] + cap.get("delay", 0.0) + i * cap.get("stagger", 0.12)
+        k = ease_out((t - ti) / cap.get("fade_in", 0.6)) * out if t >= ti else 0
+        if k <= 0: continue
+        sp = sprite(ln, "quote", size)
+        paste_center(img, blur_in(sp, k, 12), W / 2, y0 + i * lh + 18 * (1 - k))
+
+# ------------------------------------------------------------------ series label ----------
+def _tracked(txt, f, tracking):
+    """Sprite of letter-spaced text (tracking in px) with soft shadow."""
+    widths = [text_w(ch, f) for ch in txt]; total = sum(widths) + tracking * (len(txt) - 1)
+    rf = _D.textbbox((0, 0), "Hg", font=f); pad = 30
+    im = Image.new("RGBA", (int(total + 2 * pad), int(rf[3] - rf[1] + 2 * pad)), (0, 0, 0, 0))
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); x = pad
+    for ch, wd in zip(txt, widths):
+        ImageDraw.Draw(sh).text((x, pad - rf[1] + 3), ch, font=f, fill=(0, 0, 0, 120))
+        ImageDraw.Draw(im).text((x, pad - rf[1]), ch, font=f, fill=(255, 255, 255, 255)); x += wd + tracking
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6))); out.alpha_composite(im)
+    return out
+
+@functools.lru_cache(maxsize=256)
+def _label_sprites(num, title, size):
+    return (_tracked(num, font("quote", size * 0.5), size * 0.02),
+            _tracked(title.upper(), font("quote", size), size * 0.16))
+
+def series_label(img, cap, t, accent):
+    """Numbered series label, top-left: small '01 / 24' over a letter-spaced uppercase title.
+    cap: {start,end,index,total,title, x?:0.055, y?:0.12, size?:54, anim?:'cut'|'fade'}"""
+    if not (cap["start"] <= t < cap["end"]): return
+    num = f"{int(cap['index']):02d} / {int(cap['total']):02d}"
+    a, b = _label_sprites(num, cap["title"], cap.get("size", 54))
+    k = 1.0 if cap.get("anim", "cut") == "cut" else ease_out((t - cap["start"]) / 0.2)
+    x = int(W * cap.get("x", 0.055)) - 30; y = int(H * cap.get("y", 0.12)) - 30
+    img.alpha_composite(with_alpha(a, k), (x, y))
+    img.alpha_composite(with_alpha(b, k), (x, y + int(a.height * 0.62)))
+
 STYLES = {"minimal": minimal, "karaoke": karaoke, "pov": pov, "bigword": bigword,
-          "stack": stack, "scripture": scripture, "endcard": endcard}
+          "stack": stack, "scripture": scripture, "endcard": endcard, "quote": quote, "series_label": series_label}
 
 def draw_caption(img, cap, t, accent):
     STYLES[cap.get("style", "minimal")](img, cap, t, accent)

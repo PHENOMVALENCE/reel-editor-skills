@@ -10,6 +10,9 @@
                              [--hook "POV: line one" "line two"] [--chapters "early|Mornings." "late|nights~"]
                              [--duration 24] [--end "soon."]
   python -m reelkit preview  timeline.json 1.0 3.2 8.4 ...      (stills sheet, check before rendering)
+  python -m reelkit lookbook clip.mp4 sheet.jpg [--at 2.0] [--center 0.5 0.33]   (all 24 lighting looks on one frame)
+  python -m reelkit series   clip.mp4 --out timeline.json [--looks spotlight rim noir ...] [--per 0.86]
+                             [--audio song.mp3] [--center 0.5 0.33] [--start 0] [--outro 6] [--no-end]
   python -m reelkit render   timeline.json [--out reel.mp4]
 """
 import argparse, json, sys
@@ -34,6 +37,12 @@ def main(argv=None):
     d.add_argument("--end", default="soon."); d.add_argument("--end-sub", default="see you")
     d.add_argument("--no-build", action="store_true")
     p = sp.add_parser("preview"); p.add_argument("timeline"); p.add_argument("times", nargs="+")
+    lb = sp.add_parser("lookbook"); lb.add_argument("clip"); lb.add_argument("out"); lb.add_argument("--at", type=float, default=1.0)
+    lb.add_argument("--center", type=float, nargs=2, default=[0.5, 0.33]); lb.add_argument("--looks", nargs="*")
+    se = sp.add_parser("series"); se.add_argument("clip"); se.add_argument("--out", required=True)
+    se.add_argument("--looks", nargs="*"); se.add_argument("--per", type=float); se.add_argument("--audio")
+    se.add_argument("--center", type=float, nargs=2, default=[0.5, 0.33]); se.add_argument("--start", type=float, default=0)
+    se.add_argument("--outro", type=float, default=0); se.add_argument("--no-end", action="store_true")
     r = sp.add_parser("render"); r.add_argument("timeline"); r.add_argument("--out")
     args = ap.parse_args(argv)
 
@@ -74,6 +83,19 @@ def main(argv=None):
     elif args.cmd == "preview":
         from .render import load
         print(load(args.timeline).render(preview=args.times))
+    elif args.cmd == "lookbook":
+        import subprocess, tempfile
+        from PIL import Image
+        from .light import lookbook
+        from .config import FILL
+        tmp = tempfile.mktemp(suffix=".png")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(args.at), "-i", args.clip, "-frames:v", "1", "-vf", FILL, tmp], check=True)
+        lookbook(Image.open(tmp), tuple(args.center), args.looks).save(args.out, quality=88); print(args.out)
+    elif args.cmd == "series":
+        from .plan import series
+        spec = series(args.clip, args.out, looks=args.looks, per=args.per, src_start=args.start, center=tuple(args.center),
+                      audio=args.audio, outro=args.outro, end_card=not args.no_end)
+        print(f"Series timeline written: {args.out}  ({len(args.looks or [])} looks or all 24, {spec['duration']}s)")
     elif args.cmd == "render":
         from .render import load
         print(load(args.timeline).render(out=args.out))

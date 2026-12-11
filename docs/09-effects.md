@@ -32,6 +32,10 @@ Each effect should mark a moment. Use one or two signature effects per reel, plu
 | **Darken / vignette ramp** | Black overlay growing before a build | Tension |
 | **Dim under text** | Footage at 80% brightness while captions are on | Always, under captions |
 
+## Relighting (post)
+
+24 lighting looks applied per segment with `light: {look}`, from spotlight and Rembrandt to neon, noir and silhouette. See `docs/16-lighting.md`.
+
 ## Texture
 
 | Effect | Recipe | When |

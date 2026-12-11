@@ -39,6 +39,8 @@ python -m reelkit draft clips/* --out timeline.json --audio audio/song.mp3 \
        --chapters "early|Mornings." "late|nights~" "no days|Off!"
 python -m reelkit preview timeline.json 1 3 6 9 12 15 18 21
 python -m reelkit render timeline.json --out reel.mp4
+python -m reelkit lookbook clip.mp4 looks.jpg --center 0.5 0.3          # all 24 lighting looks on one frame
+python -m reelkit series clip.mp4 --out series.json --audio song.mp3   # 'N looks' series reel
 ```
 
 ## Timeline schema
@@ -73,6 +75,8 @@ Times are seconds **or** beat references `"b:12"` / `"b:12.5"` (= `b0 + k·bp`).
 |---|---|
 | `clip` | `src, in, out` (source seconds), `curve` (lin, ramp, slowfast, fastslow, bullet), `zoom: [z0, z1]`, `brightness`, `saturation`, `bw`, `cut_fx` (false = no settle/flash on entry), `pulse` (false), `grade`, `blur: [[x0,y0,x1,y1,src_t0,src_t1], ...]` (hide handles or names) |
 | `photo` | `src`, `kenburns` (in or out), `brightness`, `cut_fx` |
+
+Any `clip` or `photo` can also take `light: {look, strength, center, auto}`, which relights it in post with one of the 24 looks (docs/16). The top-level `"subject": [x, y]` sets the default `center`.
 | `card` | `color` (solid background for text cards) |
 | `strobe` | `sources: [[src, src_t], ...]`, `steps: [[until, step_seconds], ...]`, `alt_bw` (true), `flash` (0.6), `chroma` (14) |
 | `glimpses` | `items: [[start, length, src, src_t], ...]`, `saturation` (0.55), `brightness` (0.75). Black between items |
@@ -90,6 +94,8 @@ Times are seconds **or** beat references `"b:12"` / `"b:12.5"` (= `b0 + k·bp`).
 | `stack` | `start, end, lines: [{words: [[w, t], ...], accent: bool}, ...]`, `size` (190), `x`, `y` |
 | `scripture` | `start, end, text: [lines], ref`, `y`, `size` (100) |
 | `endcard` | `start, end, mode` (pair, flicker, letters), `text`, `sub` |
+| `quote` | `start, end, text` (string auto-wraps, or a list of lines), `size` (78), `y` (0.5), `max_w` (0.8), `line_h`, `delay`, `stagger`, `fade_in`, `fade_out` |
+| `series_label` | `start, end, index, total, title`, `x` (0.055), `y` (0.12), `size` (54), `anim` (cut or fade) |
 
 Minimal word styles: `s` = small connector word, `h` = hero white, `hp` = hero in the accent colour, `a` = serif italic accent.
 
@@ -108,6 +114,7 @@ Minimal word styles: `s` = small connector word, `h` = hero white, `hp` = hero i
 | `darken_ramp` | `start, end, max` (alpha 0–255) |
 | `dissolve` | `start, end` (cross-fade from the previous segment into the current one) |
 | `grain` | `start, end, amt` |
+| `overlay` | `start, end, alpha` (0–1), `alpha_to` (animate), `color`: a dark (or coloured) layer over the footage, under the text |
 
 ## Style defaults
 

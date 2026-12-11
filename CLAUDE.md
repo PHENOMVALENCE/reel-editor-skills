@@ -29,9 +29,9 @@ intake → analyze clips (+ look at contact sheets) → audio (choose / beats / 
 - If the user corrects the style, apply the correction. If it's a lasting preference, offer to record it in `docs/` or the relevant skill.
 
 ## Where things are
-- Knowledge: `docs/01-workflow.md` … `docs/15-checklists.md` (index in `docs/README.md`)
+- Knowledge: `docs/01-workflow.md` … `docs/16-lighting.md` (index in `docs/README.md`)
 - Templates: `templates/*.json`
-- Engine: `engine/reelkit/` (analyze, audio, plan, render, text, fx, sources, ease)
+- Engine: `engine/reelkit/` (analyze, audio, plan, render, text, fx, light, sources, ease)
 - External tools (ghost-editor, ffmpeg-skill, claude-shorts, OpenMontage, Higgsfield): `docs/13-toolkit.md`. Check they're installed before relying on them.
 
 ## Developing the repo

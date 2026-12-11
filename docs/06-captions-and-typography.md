@@ -128,6 +128,14 @@ LAST YEAR          ← accent colour
 - Hold long enough to read: about 0.4s per word plus 1s.
 - Use a public-domain translation (KJV, WEB) or the one the church uses.
 
+## Style 8: Quote block (centred)
+
+`quote`: Inter Bold, white, soft shadow, centred about 50% down the frame, auto-wrapped to about 78–80% of the width (or explicit lines). Lines blur in one after another. Use it for quote reels over a dark overlay and for big one- or two-word outro captions (size about 92, y 0.56).
+
+## Style 9: Series label
+
+`series_label`: top-left at about 12% down the frame, a small "01 / 24" over a large uppercase title with +16% letter spacing (Inter Bold, white, soft shadow). It changes on the cut. Use it for "N looks / outfits / locations" series.
+
 ## End cards
 
 - **Flicker-on:** the text switches off in short gaps (0.45–0.52s, 0.60–0.64s, 0.80–0.83s) before settling. An underline grows from the centre (±260px).

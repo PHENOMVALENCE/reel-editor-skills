@@ -125,6 +125,11 @@ class Timeline:
             return Image.new("RGB", (W, H), (6, 6, 8))
         else:
             raise ValueError(f"unknown segment type {seg['type']}")
+        if seg.get("light"):
+            from .light import relight
+            L = seg["light"]; L = {"look": L} if isinstance(L, str) else L
+            im = relight(im, L["look"], L.get("strength", 1.0), L.get("center", self.s.get("subject", [0.5, 0.33])),
+                         L.get("auto", True))
         if seg.get("brightness", 1) != 1: im = fx.brightness(im, seg["brightness"])
         if seg.get("saturation", 1) != 1: im = fx.saturation(im, seg["saturation"])
         if seg.get("bw"): im = fx.bw(im)
@@ -157,6 +162,10 @@ class Timeline:
             ty = f["type"]
             if ty == "chroma" and f["at"] <= t < f["at"] + f.get("dur", 0.2):
                 im = fx.chroma(im, f.get("px", 20) * (1 - (t - f["at"]) / f.get("dur", 0.2)))
+            elif ty == "overlay" and f["start"] <= t < f["end"]:
+                a = f.get("alpha", 0.65)
+                if "alpha_to" in f: a += (f["alpha_to"] - a) * (t - f["start"]) / (f["end"] - f["start"])
+                im = fx.flash(im, a, hex2rgb(f.get("color", "black"))).convert("RGB")
             elif ty == "glitch" and f["at"] <= t < f["at"] + f.get("dur", 0.15):
                 im = fx.glitch_slices(im)
             elif ty == "light_leak" and f["start"] <= t < f["end"]:

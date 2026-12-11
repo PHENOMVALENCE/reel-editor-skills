@@ -16,6 +16,8 @@ Captions carry the reel for viewers who watch with the sound off. Design them wi
 | Beat words | `bigword` | one huge word per beat (WHERE · WILL · YOU · BE), the last one in the accent colour |
 | Statement card | `stack` | Anton lines building word by word on black, the last line in the accent colour |
 | Church | `scripture` | serif italic lines fading up, plus a gold letter-spaced reference |
+| Quote | `quote` | centred Inter Bold block, lines blur in; also big one- or two-word outro captions |
+| Series | `series_label` | "01 / 24" + uppercase tracked title, top-left, changes on the cut |
 | End | `endcard` | `pair` (see you / *soon.*), `flicker` (SOON.), `letters` (title + underline) |
 
 ## Writing phrases (minimal)
