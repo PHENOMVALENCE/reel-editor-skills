@@ -125,10 +125,28 @@ class Timeline:
             return Image.new("RGB", (W, H), (6, 6, 8))
         else:
             raise ValueError(f"unknown segment type {seg['type']}")
+        if seg.get("camera"):
+            from .reframe import camera, subject_at, load_track, track, SHOTS, subject_from_keys
+            cam = seg["camera"]; subj = cam.get("subject", self.s.get("subject_track") or self.s.get("subject", [0.5, 0.33]))
+            if subj == "track" or isinstance(subj, str):
+                tp = subj if (isinstance(subj, str) and subj.endswith(".json")) else os.path.join(
+                    self.lib.cache, "track_" + os.path.basename(seg["src"]) + ".json")
+                tp = self._p(tp) if not os.path.isabs(tp) else tp
+                if not os.path.exists(tp): track(self._p(seg["src"]), tp)
+                subj3 = subject_at(load_track(tp), st)
+            elif isinstance(subj[0], (list, tuple)):          # keyframes [[t, x, y], ...] in source seconds
+                subj3 = subject_from_keys(subj, st)
+            else:
+                subj3 = (subj[0], subj[1], 0.12)
+            im = camera(im, cam, tl, dur, subj3)
+            fy = SHOTS.get(cam.get("shot", "wide"), {}).get("face_y")
+            seg_light_center = [0.5, fy] if fy else [subj3[0], subj3[1]]
+        else:
+            seg_light_center = None
         if seg.get("light"):
             from .light import relight
             L = seg["light"]; L = {"look": L} if isinstance(L, str) else L
-            im = relight(im, L["look"], L.get("strength", 1.0), L.get("center", self.s.get("subject", [0.5, 0.33])),
+            im = relight(im, L["look"], L.get("strength", 1.0), L.get("center", seg_light_center or self.s.get("subject", [0.5, 0.33])),
                          L.get("auto", True))
         if seg.get("brightness", 1) != 1: im = fx.brightness(im, seg["brightness"])
         if seg.get("saturation", 1) != 1: im = fx.saturation(im, seg["saturation"])

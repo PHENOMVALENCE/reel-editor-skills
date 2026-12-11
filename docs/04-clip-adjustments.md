@@ -60,6 +60,8 @@ split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:19
 - **Follow the subject:** animate the crop x over time, keyframing it on a contact sheet or tracking the subject with OpenCV.
 - Keep the subject's eyes about one third down from the top. Leave room at the bottom for captions.
 
+**Virtual angles and multicam from one clip:** see `docs/17-angles-and-reframing.md` (the segment's `camera` field: shot sizes, low/high/Dutch angles, dolly/track/orbit/crane moves, face tracking).
+
 ## Upscaling low-resolution phone footage
 
 - `scale=1080:1920:flags=lanczos` then `unsharp=5:5:0.6`. Use `unsharp=5:5:0.8` for 480p sources.

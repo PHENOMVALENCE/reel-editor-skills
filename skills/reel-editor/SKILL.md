@@ -43,6 +43,7 @@ If fonts are missing, run `bash $REPO/scripts/setup.sh` (it downloads Google Fon
 | Long service, sermon or livestream | `church-reels` / `talking-head`, plus claude-shorts if installed (`docs/13-toolkit.md`) |
 | Someone talking to camera | `talking-head` (ghost-editor if installed) |
 | Relighting, mood looks, or an "N looks" series | `lighting-looks` (`reelkit lookbook` / `series`) |
+| Several angles, or one clip that needs variety | `camera-angles` (`camera` field, `reelkit track` / `angles`) |
 | A quote over footage | `templates/quote-overlay.json` (`quote` caption + `overlay` fx) |
 | A metaphor or graphic scene | `motion-fx` (PIL motion graphics) or Higgsfield if connected |
 | "Make it look like this reel" | `clip-analyst` on the reference: contact sheet with timestamps, caption timings, beat grid; then copy its structure and style |
@@ -54,4 +55,4 @@ If fonts are missing, run `bash $REPO/scripts/setup.sh` (it downloads Google Fon
 4. Rebuild that structure with the user's own footage. Never use the reference's footage.
 
 ## Docs map
-`docs/01-workflow` · `02-hooks-and-story` · `03-audio` · `04-clip-adjustments` · `05-color-and-look` · `06-captions-and-typography` · `07-animation-and-easing` · `08-transitions` · `09-effects` · `10-motion-graphics` · `11-styles-by-content` · `12-delivery` · `13-toolkit` · `14-pipeline-architecture` (timeline schema) · `15-checklists` · `16-lighting`
+`docs/01-workflow` · `02-hooks-and-story` · `03-audio` · `04-clip-adjustments` · `05-color-and-look` · `06-captions-and-typography` · `07-animation-and-easing` · `08-transitions` · `09-effects` · `10-motion-graphics` · `11-styles-by-content` · `12-delivery` · `13-toolkit` · `14-pipeline-architecture` (timeline schema) · `15-checklists` · `16-lighting` · `17-angles-and-reframing`

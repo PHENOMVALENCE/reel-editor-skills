@@ -136,6 +136,10 @@ LAST YEAR          ← accent colour
 
 `series_label`: top-left at about 12% down the frame, a small "01 / 24" over a large uppercase title with +16% letter spacing (Inter Bold, white, soft shadow). It changes on the cut. Use it for "N looks / outfits / locations" series.
 
+## Style 10: Numbered angle kit
+
+`angle_label` (gold number box + condensed uppercase title + growing underline), `checklist` (2-column progress list), `cam_hud` (top-right CAM panel) and `cta` (comment-keyword card). Font: Bebas Neue if installed, otherwise Anton. See docs/17 §6.
+
 ## End cards
 
 - **Flicker-on:** the text switches off in short gaps (0.45–0.52s, 0.60–0.64s, 0.80–0.83s) before settling. An underline grows from the centre (±260px).

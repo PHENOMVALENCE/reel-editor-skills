@@ -12,7 +12,7 @@ Template: `templates/talking-head-sermon-clip.json` (`style: "talking"`). If **g
 2. **Find the pauses:** `ffmpeg -i talk.mp4 -af silencedetect=n=-35dB:d=0.35 -f null - 2>&1 | grep silence_`.
 3. **Pick the takes.** Where a sentence repeats, keep the last clean take (fewest "um"s, best energy).
 4. **Hook:** open mid-sentence on the strongest line, even if it comes from the middle of the recording.
-5. **Build segments**, one `clip` per kept span with `in`/`out` from the transcript. Alternate the framing `"zoom":[1.0,1.0]` and `[1.15,1.15]` on every other segment (zoom cuts hide jump cuts). Set `"cut_fx": false` on these.
+5. **Build segments**, one `clip` per kept span with `in`/`out` from the transcript. Give each one a `camera` and alternate `{"shot":"medium"}`, `{"shot":"closeup"}` and `{"shot":"medium_close"}` with `"subject":"track"`. That's virtual multicam: jump at least two sizes per cut, and use a close-up on the key line (skill `camera-angles`). Set `"cut_fx": false`.
 6. **B-roll:** every 3–5s, cut away to footage that matches the words (the voice keeps playing because audio comes from the track list, not the segment).
 7. **Captions:** paste the phrases from `caps.json` and adjust the hero words. Keywords become `hp` or `a`. Punch-ins are on by default (`punch: 0.06`).
 8. **Audio:** list the talk itself as the first track (`{"file":"talk.mp4","start":<offset>}`) and add a music bed at volume 0.12. Pre-clean the voice if it's noisy (`docs/03-audio.md`).

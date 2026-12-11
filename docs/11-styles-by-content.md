@@ -73,7 +73,7 @@ Pick one style per reel. Each style is a bundle of hook, captions, transitions, 
 | | |
 |---|---|
 | Edit | Cut pauses and false starts, keep the best takes (ghost-editor or silencedetect) |
-| Cuts | Zoom cuts between takes (alternate 1.0 / 1.15 framing) to hide jump cuts |
+| Cuts | Virtual multicam: alternate `camera.shot` medium / close-up / medium close-up on sentence breaks, punching to close-up on the key line (docs/17 §4) |
 | Captions | Word-timed Minimal Pro hierarchy, punch-in on keywords |
 | B-roll | Every 3–5s, matched to the words being said |
 | Hook | Open mid-sentence on the strongest line |
@@ -99,6 +99,17 @@ Pick one style per reel. Each style is a bundle of hook, captions, transitions, 
 | Labels | `series_label`: small "01 / 24" over a large uppercase letter-spaced title, top-left |
 | Variables | Lighting (`light` looks), outfits, locations, grades, times of day |
 | Build | `python -m reelkit series clip.mp4 --out series.json --audio song.mp3` (see docs/16) |
+
+## Angles / numbered list
+
+*Reference: the 20-cinematic-camera-angles reel.*
+
+| | |
+|---|---|
+| Source | Real multi-angle clips and/or one clip re-framed (`camera`) |
+| Overlays | `angle_label` + `checklist` (progress) + optional `cam_hud`, about 1.2s per item |
+| End | `cta` comment-keyword card ("COMMENT **ANGLES**") |
+| Build | `python -m reelkit angles clip.mp4 --out angles.json` (docs/17) |
 
 ## Quote over dark overlay
 

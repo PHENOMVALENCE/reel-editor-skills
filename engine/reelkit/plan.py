@@ -169,3 +169,64 @@ def series(clip, out_json, looks=None, per=None, src_start=0.0, center=(0.5, 0.3
     if beats: spec["beats"] = beats
     with open(out_json, "w") as f: json.dump(spec, f, indent=2)
     return spec
+
+
+# ---- virtual angles from one clip ----------------------------------------------------------------
+ANGLE_SET = [  # (label, camera, hud readout, hud cam_angle, hud dist)
+    ("EYE LEVEL",        {"shot": "medium", "angle": "eye"},                       "HEIGHT 1.6 M",   0,   1.0),
+    ("LOW ANGLE",        {"shot": "medium", "angle": "low"},                       "TILT +25° UP",  -30,  1.0),
+    ("HIGH ANGLE",       {"shot": "medium", "angle": "high"},                      "TILT -25° DOWN", 35,  1.0),
+    ("CLOSE UP",         {"shot": "closeup"},                                      "DIST 0.8 M",     0,   0.55),
+    ("EXTREME CLOSE UP", {"shot": "ecu"},                                          "DIST 0.3 M",     0,   0.35),
+    ("MEDIUM SHOT",      {"shot": "medium"},                                       "DIST 1.5 M",     0,   0.9),
+    ("FULL BODY",        {"shot": "full"},                                         "DIST 2.5 M",     0,   1.2),
+    ("WIDE SHOT",        {"shot": "wide"},                                         "DIST 4 M",       0,   1.45),
+    ("DUTCH ANGLE",      {"shot": "medium_close", "angle": "dutch"},               "ROLL 18°",       0,   0.8),
+    ("DOLLY IN",         {"shot": "medium", "move": "dolly_in"},                   "DOLLY IN 1 M",   0,   0.7),
+    ("DOLLY OUT",        {"shot": "medium", "move": "dolly_out"},                  "DOLLY OUT 1 M",  0,   1.2),
+    ("TRACKING",         {"shot": "medium", "move": "track_right"},                "TRACK →",        0,   1.0),
+    ("ORBIT",            {"shot": "medium_close", "move": "orbit_left"},           "ORBIT 30°",      15,  0.9),
+    ("CRANE",            {"shot": "full", "move": "crane_up"},                     "CRANE ↑ 1 M",    50,  1.2),
+    ("HANDHELD",         {"shot": "medium_close", "move": "handheld", "amount": 1.4}, "HANDHELD",    0,   0.8),
+    ("WORM'S EYE",       {"shot": "full", "angle": "worm"},                        "TILT +60° UP",  -60,  0.9),
+    ("BIRD'S EYE",       {"shot": "full", "angle": "bird"},                        "TILT -70° DOWN", 75,  1.1),
+]
+
+def angles(clip, out_json, per=None, audio=None, src_start=0.0, subject="track", pick=None, cta=None,
+           checklist=True, hud=True, workdir=None):
+    """'N camera angles' series from ONE clip: virtual angles/shot sizes/moves via reframe.camera,
+    numbered angle_label + progress checklist + cam HUD, optional comment-keyword CTA end card."""
+    from .analyze import probe
+    workdir = workdir or os.path.dirname(os.path.abspath(out_json))
+    rel = lambda p: os.path.relpath(os.path.abspath(p), workdir)
+    sel = [a for a in ANGLE_SET if (not pick or a[0] in [p.upper() for p in pick])]
+    tracks = []
+    if audio:
+        d = au.describe(audio); per = per or ((d["bp"] or 0.5) * 2); tracks.append({"file": rel(audio), "start": d["b0"] or 0.0})
+    per = per or 1.2
+    info = probe(clip); usable = max(0.5, info["duration"] - src_start)
+    segs, caps = [], []; t = 0.0
+    for i, (label, cam, ro, ca, cd) in enumerate(sel):
+        cam = dict(cam); cam["subject"] = subject
+        s_in = src_start + (t % max(0.5, usable - per))               # loop through the take if it's short
+        segs.append({"type": "clip", "start": round(t, 3), "end": round(t + per, 3), "src": rel(clip),
+                     "in": round(s_in, 3), "out": round(s_in + per, 3), "cut_fx": True, "camera": cam})
+        caps.append({"style": "angle_label", "start": round(t, 3), "end": round(t + per, 3), "index": i + 1, "title": label})
+        if hud: caps.append({"style": "cam_hud", "start": round(t, 3), "end": round(t + per, 3), "index": i + 1, "total": len(sel),
+                             "readout": ro, "cam_angle": ca, "cam_dist": cd})
+        t += per
+    if checklist:
+        caps.append({"style": "checklist", "start": 0, "end": round(t, 3), "items": [a[0] for a in sel],
+                     "times": [round(i * per, 3) for i in range(len(sel))]})
+    fxs = []
+    if cta:
+        segs.append({"type": "card", "start": round(t, 3), "end": round(t + 4.0, 3), "color": "black"})
+        caps.append({"style": "cta", "start": round(t, 3), "end": round(t + 4.0, 3), **cta})
+        fxs.append({"type": "flash", "at": round(t, 3), "dur": 0.1, "alpha": 0.8})
+        t += 4.0
+    fxs.append({"type": "fade", "start": round(t - 0.5, 3), "end": round(t, 3)})
+    spec = {"output": "angles.mp4", "style": "minimal", "grade": "house", "duration": round(t, 3),
+            "options": {"pulse": 0, "punch": 0, "cut_fx": {"settle": 1.0, "flash": 0.25, "chroma": 0, "frames": 2}},
+            "audio": {"tracks": tracks} if tracks else {}, "segments": segs, "captions": caps, "fx": fxs}
+    with open(out_json, "w") as f: json.dump(spec, f, indent=2)
+    return spec

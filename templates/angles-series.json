@@ -1,0 +1,612 @@
+{
+  "_about": "'N camera angles' from ONE clip (virtual coverage). Regenerate with: python -m reelkit angles clip.mp4 --out angles.json [--subject x y] [--cta-keyword WORD]",
+  "output": "angles.mp4",
+  "style": "minimal",
+  "grade": "house",
+  "duration": 24.4,
+  "options": {
+    "pulse": 0,
+    "punch": 0,
+    "cut_fx": {
+      "settle": 1.0,
+      "flash": 0.25,
+      "chroma": 0,
+      "frames": 2
+    }
+  },
+  "audio": {
+    "tracks": [
+      {
+        "file": "audio/song.mp3"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "type": "clip",
+      "start": 0.0,
+      "end": 1.2,
+      "src": "clips/take.mp4",
+      "in": 0.0,
+      "out": 1.2,
+      "camera": {
+        "shot": "medium",
+        "angle": "eye",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 1.2,
+      "end": 2.4,
+      "src": "clips/take.mp4",
+      "in": 1.2,
+      "out": 2.4,
+      "camera": {
+        "shot": "medium",
+        "angle": "low",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 2.4,
+      "end": 3.6,
+      "src": "clips/take.mp4",
+      "in": 2.4,
+      "out": 3.6,
+      "camera": {
+        "shot": "medium",
+        "angle": "high",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 3.6,
+      "end": 4.8,
+      "src": "clips/take.mp4",
+      "in": 3.6,
+      "out": 4.8,
+      "camera": {
+        "shot": "closeup",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 4.8,
+      "end": 6.0,
+      "src": "clips/take.mp4",
+      "in": 4.8,
+      "out": 6.0,
+      "camera": {
+        "shot": "ecu",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 6.0,
+      "end": 7.2,
+      "src": "clips/take.mp4",
+      "in": 6.0,
+      "out": 7.2,
+      "camera": {
+        "shot": "medium",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 7.2,
+      "end": 8.4,
+      "src": "clips/take.mp4",
+      "in": 7.2,
+      "out": 8.4,
+      "camera": {
+        "shot": "full",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 8.4,
+      "end": 9.6,
+      "src": "clips/take.mp4",
+      "in": 8.4,
+      "out": 9.6,
+      "camera": {
+        "shot": "wide",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 9.6,
+      "end": 10.8,
+      "src": "clips/take.mp4",
+      "in": 9.6,
+      "out": 10.8,
+      "camera": {
+        "shot": "medium_close",
+        "angle": "dutch",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 10.8,
+      "end": 12.0,
+      "src": "clips/take.mp4",
+      "in": 10.8,
+      "out": 12.0,
+      "camera": {
+        "shot": "medium",
+        "move": "dolly_in",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 12.0,
+      "end": 13.2,
+      "src": "clips/take.mp4",
+      "in": 12.0,
+      "out": 13.2,
+      "camera": {
+        "shot": "medium",
+        "move": "dolly_out",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 13.2,
+      "end": 14.4,
+      "src": "clips/take.mp4",
+      "in": 13.2,
+      "out": 14.4,
+      "camera": {
+        "shot": "medium",
+        "move": "track_right",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 14.4,
+      "end": 15.6,
+      "src": "clips/take.mp4",
+      "in": 14.4,
+      "out": 15.6,
+      "camera": {
+        "shot": "medium_close",
+        "move": "orbit_left",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 15.6,
+      "end": 16.8,
+      "src": "clips/take.mp4",
+      "in": 15.6,
+      "out": 16.8,
+      "camera": {
+        "shot": "full",
+        "move": "crane_up",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 16.8,
+      "end": 18.0,
+      "src": "clips/take.mp4",
+      "in": 16.8,
+      "out": 18.0,
+      "camera": {
+        "shot": "medium_close",
+        "move": "handheld",
+        "amount": 1.4,
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 18.0,
+      "end": 19.2,
+      "src": "clips/take.mp4",
+      "in": 18.0,
+      "out": 19.2,
+      "camera": {
+        "shot": "full",
+        "angle": "worm",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "clip",
+      "start": 19.2,
+      "end": 20.4,
+      "src": "clips/take.mp4",
+      "in": 19.2,
+      "out": 20.4,
+      "camera": {
+        "shot": "full",
+        "angle": "bird",
+        "subject": "track"
+      }
+    },
+    {
+      "type": "card",
+      "start": 20.4,
+      "end": 24.4,
+      "color": "black"
+    }
+  ],
+  "captions": [
+    {
+      "style": "angle_label",
+      "start": 0.0,
+      "end": 1.2,
+      "index": 1,
+      "title": "EYE LEVEL"
+    },
+    {
+      "style": "cam_hud",
+      "start": 0.0,
+      "end": 1.2,
+      "index": 1,
+      "total": 17,
+      "readout": "HEIGHT 1.6 M",
+      "cam_angle": 0,
+      "cam_dist": 1.0
+    },
+    {
+      "style": "angle_label",
+      "start": 1.2,
+      "end": 2.4,
+      "index": 2,
+      "title": "LOW ANGLE"
+    },
+    {
+      "style": "cam_hud",
+      "start": 1.2,
+      "end": 2.4,
+      "index": 2,
+      "total": 17,
+      "readout": "TILT +25\u00b0 UP",
+      "cam_angle": -30,
+      "cam_dist": 1.0
+    },
+    {
+      "style": "angle_label",
+      "start": 2.4,
+      "end": 3.6,
+      "index": 3,
+      "title": "HIGH ANGLE"
+    },
+    {
+      "style": "cam_hud",
+      "start": 2.4,
+      "end": 3.6,
+      "index": 3,
+      "total": 17,
+      "readout": "TILT -25\u00b0 DOWN",
+      "cam_angle": 35,
+      "cam_dist": 1.0
+    },
+    {
+      "style": "angle_label",
+      "start": 3.6,
+      "end": 4.8,
+      "index": 4,
+      "title": "CLOSE UP"
+    },
+    {
+      "style": "cam_hud",
+      "start": 3.6,
+      "end": 4.8,
+      "index": 4,
+      "total": 17,
+      "readout": "DIST 0.8 M",
+      "cam_angle": 0,
+      "cam_dist": 0.55
+    },
+    {
+      "style": "angle_label",
+      "start": 4.8,
+      "end": 6.0,
+      "index": 5,
+      "title": "EXTREME CLOSE UP"
+    },
+    {
+      "style": "cam_hud",
+      "start": 4.8,
+      "end": 6.0,
+      "index": 5,
+      "total": 17,
+      "readout": "DIST 0.3 M",
+      "cam_angle": 0,
+      "cam_dist": 0.35
+    },
+    {
+      "style": "angle_label",
+      "start": 6.0,
+      "end": 7.2,
+      "index": 6,
+      "title": "MEDIUM SHOT"
+    },
+    {
+      "style": "cam_hud",
+      "start": 6.0,
+      "end": 7.2,
+      "index": 6,
+      "total": 17,
+      "readout": "DIST 1.5 M",
+      "cam_angle": 0,
+      "cam_dist": 0.9
+    },
+    {
+      "style": "angle_label",
+      "start": 7.2,
+      "end": 8.4,
+      "index": 7,
+      "title": "FULL BODY"
+    },
+    {
+      "style": "cam_hud",
+      "start": 7.2,
+      "end": 8.4,
+      "index": 7,
+      "total": 17,
+      "readout": "DIST 2.5 M",
+      "cam_angle": 0,
+      "cam_dist": 1.2
+    },
+    {
+      "style": "angle_label",
+      "start": 8.4,
+      "end": 9.6,
+      "index": 8,
+      "title": "WIDE SHOT"
+    },
+    {
+      "style": "cam_hud",
+      "start": 8.4,
+      "end": 9.6,
+      "index": 8,
+      "total": 17,
+      "readout": "DIST 4 M",
+      "cam_angle": 0,
+      "cam_dist": 1.45
+    },
+    {
+      "style": "angle_label",
+      "start": 9.6,
+      "end": 10.8,
+      "index": 9,
+      "title": "DUTCH ANGLE"
+    },
+    {
+      "style": "cam_hud",
+      "start": 9.6,
+      "end": 10.8,
+      "index": 9,
+      "total": 17,
+      "readout": "ROLL 18\u00b0",
+      "cam_angle": 0,
+      "cam_dist": 0.8
+    },
+    {
+      "style": "angle_label",
+      "start": 10.8,
+      "end": 12.0,
+      "index": 10,
+      "title": "DOLLY IN"
+    },
+    {
+      "style": "cam_hud",
+      "start": 10.8,
+      "end": 12.0,
+      "index": 10,
+      "total": 17,
+      "readout": "DOLLY IN 1 M",
+      "cam_angle": 0,
+      "cam_dist": 0.7
+    },
+    {
+      "style": "angle_label",
+      "start": 12.0,
+      "end": 13.2,
+      "index": 11,
+      "title": "DOLLY OUT"
+    },
+    {
+      "style": "cam_hud",
+      "start": 12.0,
+      "end": 13.2,
+      "index": 11,
+      "total": 17,
+      "readout": "DOLLY OUT 1 M",
+      "cam_angle": 0,
+      "cam_dist": 1.2
+    },
+    {
+      "style": "angle_label",
+      "start": 13.2,
+      "end": 14.4,
+      "index": 12,
+      "title": "TRACKING"
+    },
+    {
+      "style": "cam_hud",
+      "start": 13.2,
+      "end": 14.4,
+      "index": 12,
+      "total": 17,
+      "readout": "TRACK \u2192",
+      "cam_angle": 0,
+      "cam_dist": 1.0
+    },
+    {
+      "style": "angle_label",
+      "start": 14.4,
+      "end": 15.6,
+      "index": 13,
+      "title": "ORBIT"
+    },
+    {
+      "style": "cam_hud",
+      "start": 14.4,
+      "end": 15.6,
+      "index": 13,
+      "total": 17,
+      "readout": "ORBIT 30\u00b0",
+      "cam_angle": 15,
+      "cam_dist": 0.9
+    },
+    {
+      "style": "angle_label",
+      "start": 15.6,
+      "end": 16.8,
+      "index": 14,
+      "title": "CRANE"
+    },
+    {
+      "style": "cam_hud",
+      "start": 15.6,
+      "end": 16.8,
+      "index": 14,
+      "total": 17,
+      "readout": "CRANE \u2191 1 M",
+      "cam_angle": 50,
+      "cam_dist": 1.2
+    },
+    {
+      "style": "angle_label",
+      "start": 16.8,
+      "end": 18.0,
+      "index": 15,
+      "title": "HANDHELD"
+    },
+    {
+      "style": "cam_hud",
+      "start": 16.8,
+      "end": 18.0,
+      "index": 15,
+      "total": 17,
+      "readout": "HANDHELD",
+      "cam_angle": 0,
+      "cam_dist": 0.8
+    },
+    {
+      "style": "angle_label",
+      "start": 18.0,
+      "end": 19.2,
+      "index": 16,
+      "title": "WORM'S EYE"
+    },
+    {
+      "style": "cam_hud",
+      "start": 18.0,
+      "end": 19.2,
+      "index": 16,
+      "total": 17,
+      "readout": "TILT +60\u00b0 UP",
+      "cam_angle": -60,
+      "cam_dist": 0.9
+    },
+    {
+      "style": "angle_label",
+      "start": 19.2,
+      "end": 20.4,
+      "index": 17,
+      "title": "BIRD'S EYE"
+    },
+    {
+      "style": "cam_hud",
+      "start": 19.2,
+      "end": 20.4,
+      "index": 17,
+      "total": 17,
+      "readout": "TILT -70\u00b0 DOWN",
+      "cam_angle": 75,
+      "cam_dist": 1.1
+    },
+    {
+      "style": "checklist",
+      "start": 0,
+      "end": 20.4,
+      "items": [
+        "EYE LEVEL",
+        "LOW ANGLE",
+        "HIGH ANGLE",
+        "CLOSE UP",
+        "EXTREME CLOSE UP",
+        "MEDIUM SHOT",
+        "FULL BODY",
+        "WIDE SHOT",
+        "DUTCH ANGLE",
+        "DOLLY IN",
+        "DOLLY OUT",
+        "TRACKING",
+        "ORBIT",
+        "CRANE",
+        "HANDHELD",
+        "WORM'S EYE",
+        "BIRD'S EYE"
+      ],
+      "times": [
+        0.0,
+        1.2,
+        2.4,
+        3.6,
+        4.8,
+        6.0,
+        7.2,
+        8.4,
+        9.6,
+        10.8,
+        12.0,
+        13.2,
+        14.4,
+        15.6,
+        16.8,
+        18.0,
+        19.2
+      ]
+    },
+    {
+      "style": "cta",
+      "start": 20.4,
+      "end": 24.4,
+      "number": "17",
+      "title": [
+        "CINEMATIC",
+        "CAMERA ANGLES"
+      ],
+      "sub": "from one single clip",
+      "keyword": "ANGLES",
+      "promise": [
+        "and I'll send you",
+        "the full guide"
+      ]
+    }
+  ],
+  "fx": [
+    {
+      "type": "flash",
+      "at": 20.4,
+      "dur": 0.1,
+      "alpha": 0.8
+    },
+    {
+      "type": "fade",
+      "start": 23.9,
+      "end": 24.4
+    }
+  ]
+}

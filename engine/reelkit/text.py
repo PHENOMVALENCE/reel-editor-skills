@@ -1,5 +1,5 @@
 """Motion captions. Styles: minimal (hierarchy blur-in), karaoke (hype), pov, stack, bigword, scripture, endcard."""
-import functools
+import functools, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from .config import W, H, font_path, hex2rgb
 from .ease import clamp, ease_out
@@ -256,8 +256,111 @@ def series_label(img, cap, t, accent):
     img.alpha_composite(with_alpha(a, k), (x, y))
     img.alpha_composite(with_alpha(b, k), (x, y + int(a.height * 0.62)))
 
+# ------------------------------------------------------------------ angle / series kit ----------
+GOLD = (233, 180, 76)
+
+def angle_label(img, cap, t, accent):
+    """Numbered title: gold box with the number + condensed uppercase title + gold underline.
+    cap: {start,end,index,title, x?:0.11, y?:0.53, size?:110, color?:gold}"""
+    if not (cap["start"] <= t < cap["end"]): return
+    col = tuple(cap.get("color", GOLD)); size = cap.get("size", 110)
+    k = ease_out((t - cap["start"]) / 0.18)
+    f = font("condensed", size); fn = font("condensed", size * 0.62)
+    num = f"{int(cap['index']):02d}"; title = cap["title"].upper()
+    x = W * cap.get("x", 0.11); y = H * cap.get("y", 0.53)
+    d = ImageDraw.Draw(img)
+    nb = _D.textbbox((0, 0), num, font=fn); bw = nb[2] - nb[0] + size * 0.22; bh = size * 0.78
+    a = int(255 * k)
+    d.rectangle((x, y - bh / 2, x + bw, y + bh / 2), fill=col + (a,))
+    d.text((x + (bw - (nb[2] - nb[0])) / 2 - nb[0], y - (nb[3] + nb[1]) / 2), num, font=fn, fill=(15, 12, 8, a))
+    tx = x + bw + size * 0.14; tb = _D.textbbox((0, 0), title, font=f)
+    sh = Image.new("RGBA", img.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).text((tx, y - (tb[3] + tb[1]) / 2 + 5), title, font=f, fill=(0, 0, 0, int(140 * k)))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(6)))
+    d = ImageDraw.Draw(img)
+    d.text((tx + 30 * (1 - k), y - (tb[3] + tb[1]) / 2), title, font=f, fill=(255, 255, 255, a))
+    ul = (tb[2] - tb[0]) * ease_out((t - cap["start"] - 0.08) / 0.3)
+    d.rectangle((x, y + bh / 2 + size * 0.1, tx + ul, y + bh / 2 + size * 0.1 + max(3, size * 0.03)), fill=col + (a,))
+
+def checklist(img, cap, t, accent):
+    """Progress checklist panel: items in 2 columns; done = white, current = gold (filled box), upcoming = dim.
+    cap: {start,end,items:[...], current:int (1-based) | times:[t1..tn], y?:0.62, size?:34, cols?:2}"""
+    if not (cap["start"] <= t < cap["end"]): return
+    items = cap["items"]; n = len(items); cols = cap.get("cols", 2); per = math.ceil(n / cols)
+    if "times" in cap: cur = max([i + 1 for i, ts in enumerate(cap["times"]) if ts <= t] or [0])
+    else: cur = cap.get("current", 0)
+    size = cap.get("size", 34); f = font("condensed", size); fn = font("condensed", size * 0.62)
+    col = tuple(cap.get("color", GOLD))
+    y0 = H * cap.get("y", 0.62); x0 = W * 0.06; colw = W * 0.44; lh = size * 1.18
+    d = ImageDraw.Draw(img)
+    d.rectangle((x0, y0 - size * 0.9, W - x0, y0 - size * 0.9 + 2), fill=col + (150,))
+    for i, it in enumerate(items):
+        c, r = divmod(i, per); x = x0 + c * colw; y = y0 + r * lh
+        if i + 1 < cur: fill, a, box = (255, 255, 255), 230, False
+        elif i + 1 == cur: fill, a, box = col, 255, True
+        else: fill, a, box = (255, 255, 255), 85, False
+        bs = size * 0.62
+        if box: d.rectangle((x, y, x + bs, y + bs), fill=col + (a,)); d.text((x + bs * 0.2, y), str(i + 1), font=fn, fill=(15, 12, 8, 255))
+        else:
+            d.rectangle((x, y, x + bs, y + bs), outline=fill + (a,), width=2); d.text((x + bs * 0.2, y), str(i + 1), font=fn, fill=fill + (a,))
+        d.text((x + bs * 1.5, y - size * 0.12), it.upper(), font=f, fill=fill + (a,))
+
+def cam_hud(img, cap, t, accent):
+    """Little 'camera position' panel, top-right: rounded gold box, '● CAM  02/20', stick figure, camera
+    icon placed by `cam_angle` (deg around subject: 0 = front eye-level, +up / -down), bottom readout text.
+    cap: {start,end,index,total,readout:'TILT +32° UP', cam_angle?:0, cam_dist?:1.0}"""
+    if not (cap["start"] <= t < cap["end"]): return
+    col = tuple(cap.get("color", GOLD)); bw, bh = 250, 270; x0, y0 = W - bw - 70, int(H * 0.11)
+    box = Image.new("RGBA", (bw, bh), (0, 0, 0, 0)); d = ImageDraw.Draw(box)
+    d.rounded_rectangle((1, 1, bw - 2, bh - 2), radius=22, fill=(10, 10, 12, 170), outline=col + (230,), width=3)
+    fu = font("ui", 22); fr = font("condensed", 26)
+    d.ellipse((20, 22, 32, 34), fill=(230, 50, 50, 255)); d.text((40, 16), "CAM", font=fu, fill=(255, 255, 255, 230))
+    lab = f"{int(cap['index']):02d}/{int(cap['total']):02d}"; d.text((bw - 20 - text_w(lab, fu), 16), lab, font=fu, fill=(255, 255, 255, 200))
+    cx, cy = bw * 0.42, bh * 0.52                                     # stick figure
+    d.ellipse((cx - 11, cy - 60, cx + 11, cy - 38), fill=(235, 235, 235, 255))
+    d.line((cx, cy - 38, cx, cy + 10), fill=(235, 235, 235, 255), width=8); d.line((cx, cy + 10, cx - 10, cy + 50), fill=(235, 235, 235, 255), width=7)
+    d.line((cx, cy + 10, cx + 10, cy + 50), fill=(235, 235, 235, 255), width=7)
+    ang = math.radians(cap.get("cam_angle", 0)); dist = 80 * cap.get("cam_dist", 1.0)
+    px, py = cx + math.cos(ang) * dist, (cy - 30) - math.sin(ang) * dist
+    d.line((px, py, cx, cy - 30), fill=col + (160,), width=2)
+    d.rounded_rectangle((px - 14, py - 10, px + 14, py + 10), radius=4, fill=col + (255,))
+    d.line((14, bh - 58, bw - 14, bh - 58), fill=col + (90,), width=1)
+    ro = cap.get("readout", ""); d.text(((bw - text_w(ro, fr)) / 2, bh - 46), ro, font=fr, fill=(255, 255, 255, 230))
+    img.alpha_composite(box, (x0, y0))
+
+def cta(img, cap, t, accent):
+    """Comment-keyword call-to-action card (on black or over darkened footage):
+    big gold number + 2-line title, subtitle, 'COMMENT' + keyword on a gold block, promise line, gold corner frame.
+    cap: {start,end,number:'20',title:['CINEMATIC','CAMERA ANGLES'],sub, keyword:'ANGLES', promise:['AND I'LL SEND YOU','THE FULL GUIDE']}"""
+    if not (cap["start"] <= t < cap["end"]): return
+    tl = t - cap["start"]; col = tuple(cap.get("color", GOLD)); d = ImageDraw.Draw(img)
+    a = lambda dt: ease_out((tl - dt) / 0.35)
+    m, L = 60, 120; k = a(0)                                           # corner frame
+    for (x, y, sx, sy) in ((m, m, 1, 1), (W - m, m, -1, 1), (m, H - m, 1, -1), (W - m, H - m, -1, -1)):
+        d.line((x, y, x + L * sx * k, y), fill=col + (230,), width=5); d.line((x, y, x, y + L * sy * k), fill=col + (230,), width=5)
+    big = font("condensed", 230); tf = font("condensed", 96); sf = font("condensed", 50)
+    y = H * 0.17
+    if cap.get("number"):
+        nw = text_w(cap["number"], big); tw = max(text_w(s, tf) for s in cap.get("title", [""]))
+        x = (W - nw - 30 - tw) / 2; al = int(255 * a(0.05))
+        d.text((x, y), cap["number"], font=big, fill=col + (al,))
+        for i, s in enumerate(cap.get("title", [])): d.text((x + nw + 30, y + 22 + i * 100), s, font=tf, fill=(col if i == 0 else (255, 255, 255)) + (al,))
+        y += 270
+    if cap.get("sub"):
+        al = int(255 * a(0.15)); d.text(((W - text_w(cap["sub"], sf)) / 2, y), cap["sub"].upper(), font=sf, fill=(255, 255, 255, al)); y += 190
+    kf = font("condensed", 190); al = int(255 * a(0.3))
+    d.text(((W - text_w("COMMENT", kf)) / 2, y), "COMMENT", font=kf, fill=(255, 255, 255, al)); y += 245
+    kw = cap.get("keyword", "GUIDE").upper(); kwid = text_w(kw, kf); pad = 40
+    sc = 1 + 0.15 * (1 - ease_out((tl - 0.45) / 0.25)) if tl > 0.45 else 0
+    if sc:
+        blk = Image.new("RGBA", (int(kwid + 2 * pad), 215), col + (255,)); ImageDraw.Draw(blk).text((pad, -8), kw, font=kf, fill=(15, 12, 8, 255))
+        paste_center(img, blk, W / 2, y + 100, scale=sc)
+    y += 270; al = int(255 * a(0.7))
+    for i, s in enumerate(cap.get("promise", [])):
+        d.text(((W - text_w(s.upper(), sf)) / 2, y + i * 62), s.upper(), font=sf, fill=((255, 255, 255) if i == 0 else col) + (al,))
+
 STYLES = {"minimal": minimal, "karaoke": karaoke, "pov": pov, "bigword": bigword,
-          "stack": stack, "scripture": scripture, "endcard": endcard, "quote": quote, "series_label": series_label}
+          "stack": stack, "scripture": scripture, "endcard": endcard, "quote": quote, "series_label": series_label,
+          "angle_label": angle_label, "checklist": checklist, "cam_hud": cam_hud, "cta": cta}
 
 def draw_caption(img, cap, t, accent):
     STYLES[cap.get("style", "minimal")](img, cap, t, accent)

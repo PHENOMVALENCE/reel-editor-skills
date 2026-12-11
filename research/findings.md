@@ -27,6 +27,13 @@ These notes come from reference reels analysed frame by frame, from approved edi
    - A black overlay at about 0.5–0.7 keeps the footage readable "from afar" while the words carry the post.
    - Inter Bold is the closest free match to the platform's classic text font.
 
+6. **"20 cinematic camera angles" reel.** Studied frame by frame:
+   - The 20 angles in order: eye level, low, high, bird's eye, worm's eye, over the shoulder, close-up, extreme close-up, medium, full body, wide, extreme wide, Dutch, POV, tracking, dolly in, dolly out, orbit, crane, drone.
+   - About 1.2s each, hard cuts.
+   - Overlays: a numbered gold-box title, a 2-column progress checklist, and a top-right CAM panel (stick figure, camera position, TILT/DIST/ROLL readout).
+   - Ends on a comment-keyword call-to-action card with gold corner brackets.
+   - Lesson: **variety of framing keeps attention, and a single take can be re-framed into many "angles"** (docs/17).
+
 ## What current short-form guidance says
 
 **Hooks and the first seconds**

@@ -13,6 +13,9 @@
   python -m reelkit lookbook clip.mp4 sheet.jpg [--at 2.0] [--center 0.5 0.33]   (all 24 lighting looks on one frame)
   python -m reelkit series   clip.mp4 --out timeline.json [--looks spotlight rim noir ...] [--per 0.86]
                              [--audio song.mp3] [--center 0.5 0.33] [--start 0] [--outro 6] [--no-end]
+  python -m reelkit track    clip.mp4 [--out track.json]                 (face track for auto-reframing)
+  python -m reelkit angles   clip.mp4 --out timeline.json [--per 1.2] [--audio song.mp3] [--pick "CLOSE UP" "DUTCH ANGLE" ...]
+                             [--cta-keyword ANGLES] [--no-hud] [--no-checklist]   ('N camera angles' from ONE clip)
   python -m reelkit render   timeline.json [--out reel.mp4]
 """
 import argparse, json, sys
@@ -43,6 +46,12 @@ def main(argv=None):
     se.add_argument("--looks", nargs="*"); se.add_argument("--per", type=float); se.add_argument("--audio")
     se.add_argument("--center", type=float, nargs=2, default=[0.5, 0.33]); se.add_argument("--start", type=float, default=0)
     se.add_argument("--outro", type=float, default=0); se.add_argument("--no-end", action="store_true")
+    tr = sp.add_parser("track"); tr.add_argument("clip"); tr.add_argument("--out")
+    an = sp.add_parser("angles"); an.add_argument("clip"); an.add_argument("--out", required=True)
+    an.add_argument("--per", type=float); an.add_argument("--audio"); an.add_argument("--start", type=float, default=0)
+    an.add_argument("--pick", nargs="*"); an.add_argument("--cta-keyword"); an.add_argument("--no-hud", action="store_true")
+    an.add_argument("--no-checklist", action="store_true")
+    an.add_argument("--subject", type=float, nargs=2, help="fixed face position x y (0..1) instead of auto-tracking")
     r = sp.add_parser("render"); r.add_argument("timeline"); r.add_argument("--out")
     args = ap.parse_args(argv)
 
@@ -96,6 +105,19 @@ def main(argv=None):
         spec = series(args.clip, args.out, looks=args.looks, per=args.per, src_start=args.start, center=tuple(args.center),
                       audio=args.audio, outro=args.outro, end_card=not args.no_end)
         print(f"Series timeline written: {args.out}  ({len(args.looks or [])} looks or all 24, {spec['duration']}s)")
+    elif args.cmd == "track":
+        from .reframe import track
+        res = track(args.clip, args.out)
+        print(f"face found in {res.get('coverage', 0) * 100:.0f}% of samples" if res["found"] else "no face found (use a fixed subject [x,y])")
+    elif args.cmd == "angles":
+        from .plan import angles
+        cta = None
+        if args.cta_keyword:
+            cta = {"number": None, "keyword": args.cta_keyword, "promise": ["and I'll send you", "the full guide"]}
+        spec = angles(args.clip, args.out, per=args.per, audio=args.audio, src_start=args.start, pick=args.pick, cta=cta,
+                      subject=(list(args.subject) if args.subject else "track"),
+                      checklist=not args.no_checklist, hud=not args.no_hud)
+        print(f"Angles timeline written: {args.out}  ({spec['duration']}s)")
     elif args.cmd == "render":
         from .render import load
         print(load(args.timeline).render(out=args.out))

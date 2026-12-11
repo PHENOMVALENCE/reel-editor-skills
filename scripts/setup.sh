@@ -18,7 +18,7 @@ else bad "ffmpeg not found → macOS: brew install ffmpeg | Ubuntu: sudo apt ins
 echo "2) python packages"
 PY=$(command -v python3 || command -v python)
 if [ -z "$PY" ]; then bad "python3 not found (need 3.10+)"; else
-  for m in numpy PIL; do
+  for m in numpy PIL cv2; do
     if $PY -c "import $m" 2>/dev/null; then ok "$m"; else
       if [ $CHECK_ONLY = 1 ]; then bad "$m missing"; else
         $PY -m pip install -q -r "$REPO/engine/requirements.txt" 2>/dev/null || \
@@ -37,13 +37,16 @@ declare -a LIST=(
   "montserrat/Montserrat%5Bwght%5D.ttf|Montserrat[wght].ttf"
   "lora/Lora-Italic%5Bwght%5D.ttf|Lora-Italic-Variable.ttf"
   "anton/Anton-Regular.ttf|Anton-Regular.ttf"
+  "bebasneue/BebasNeue-Regular.ttf|BebasNeue-Regular.ttf"
   "inter/Inter%5Bopsz,wght%5D.ttf|Inter-Bold.otf"
 )
 for item in "${LIST[@]}"; do
   url="${item%%|*}"; name="${item##*|}"
   if [ -s "$FONTS/$name" ]; then ok "$name"; continue; fi
   [ "$name" = "Inter-Bold.otf" ] && name="Inter[opsz,wght].ttf" && [ -s "$FONTS/$name" ] && { ok "$name"; continue; }
-  if [ $CHECK_ONLY = 1 ]; then bad "$name missing (run without --check to download)"; continue; fi
+  if [ $CHECK_ONLY = 1 ]; then
+    if [ "$name" = "BebasNeue-Regular.ttf" ]; then echo "  · optional: $name (Anton is used instead; run setup to download)"; else bad "$name missing (run without --check to download)"; fi
+    continue; fi
   if curl -fsSL "$BASE/$url" -o "$FONTS/$name"; then ok "$name downloaded"; else bad "$name download failed ($BASE/$url)"; fi
 done
 

@@ -41,6 +41,8 @@ python -m reelkit preview timeline.json 1 3 6 9 12 15 18 21
 python -m reelkit render timeline.json --out reel.mp4
 python -m reelkit lookbook clip.mp4 looks.jpg --center 0.5 0.3          # all 24 lighting looks on one frame
 python -m reelkit series clip.mp4 --out series.json --audio song.mp3   # 'N looks' series reel
+python -m reelkit track clip.mp4 --out track.json                       # face/body track for reframing
+python -m reelkit angles clip.mp4 --out angles.json [--subject x y] [--cta-keyword ANGLES]   # 'N angles' from one clip
 ```
 
 ## Timeline schema
@@ -76,6 +78,8 @@ Times are seconds **or** beat references `"b:12"` / `"b:12.5"` (= `b0 + k·bp`).
 | `clip` | `src, in, out` (source seconds), `curve` (lin, ramp, slowfast, fastslow, bullet), `zoom: [z0, z1]`, `brightness`, `saturation`, `bw`, `cut_fx` (false = no settle/flash on entry), `pulse` (false), `grade`, `blur: [[x0,y0,x1,y1,src_t0,src_t1], ...]` (hide handles or names) |
 | `photo` | `src`, `kenburns` (in or out), `brightness`, `cut_fx` |
 
+Any `clip` can take `camera: {shot, angle, move, amount, subject, roll, keystone, offset, mirror, zoom}` to re-frame it (virtual angles, docs/17). `subject` is `"track"` (auto face/body track, cached), `[x, y]`, or keyframes `[[t, x, y], ...]` in source seconds. The camera is applied before `light`.
+
 Any `clip` or `photo` can also take `light: {look, strength, center, auto}`, which relights it in post with one of the 24 looks (docs/16). The top-level `"subject": [x, y]` sets the default `center`.
 | `card` | `color` (solid background for text cards) |
 | `strobe` | `sources: [[src, src_t], ...]`, `steps: [[until, step_seconds], ...]`, `alt_bw` (true), `flash` (0.6), `chroma` (14) |
@@ -95,6 +99,10 @@ Any `clip` or `photo` can also take `light: {look, strength, center, auto}`, whi
 | `scripture` | `start, end, text: [lines], ref`, `y`, `size` (100) |
 | `endcard` | `start, end, mode` (pair, flicker, letters), `text`, `sub` |
 | `quote` | `start, end, text` (string auto-wraps, or a list of lines), `size` (78), `y` (0.5), `max_w` (0.8), `line_h`, `delay`, `stagger`, `fade_in`, `fade_out` |
+| `angle_label` | `start, end, index, title`, `x` (0.11), `y` (0.53), `size` (110), `color` (gold): gold number box + condensed title + underline |
+| `checklist` | `start, end, items[]`, `times[]` (or `current`), `y` (0.62), `size` (34), `cols` (2): progress list, done / current / upcoming |
+| `cam_hud` | `start, end, index, total, readout, cam_angle` (deg), `cam_dist`: top-right CAM panel |
+| `cta` | `start, end, number, title[2], sub, keyword, promise[]`: comment-keyword call-to-action card with gold corners |
 | `series_label` | `start, end, index, total, title`, `x` (0.055), `y` (0.12), `size` (54), `anim` (cut or fade) |
 
 Minimal word styles: `s` = small connector word, `h` = hero white, `hp` = hero in the accent colour, `a` = serif italic accent.

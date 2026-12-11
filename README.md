@@ -31,6 +31,7 @@ To make the skills available everywhere without mentioning the repo, see **[SETU
 | 🔤 **Motion captions** | Minimal-pro hierarchy (small words + hero word + pink serif accent, blur-in, punch-in), hype karaoke, big beat words, stacked statements, scripture cards, flicker, letter-by-letter and pair end cards |
 | ✨ **Transitions and FX** | Zoom settle, flash and chroma cuts, whip, flash to white, dissolves, light leaks, bloom, strobe builds, shake, beat pulse, glitch, grain, darken ramps, glimpses |
 | 💡 **Lighting** | 24 looks relit in post (spotlight, Rembrandt, rim, neon, golden hour, noir, silhouette…), a lookbook sheet on your own footage, one-command "N looks" series reels with numbered labels |
+| 🎥 **Angles and reframing** | Virtual camera from one clip (shot sizes, low/high/worm/bird/Dutch, dolly/track/orbit/crane/handheld), face and body tracking, multicam from a single talking take, numbered angle kit (gold titles, progress checklist, CAM panel, comment-keyword call to action) |
 | 🧩 **Motion graphics** | PIL-drawn animated scenes (targets, flying objects, shockwaves, kinetic titles), plus a guide to generated motion graphics |
 | ⛪ **Church** | Sunday recaps, sermon clips from long services, worship moments, testimonies: warm grade, scripture, respectful defaults |
 | 📦 **Delivery** | Preview stills, ffprobe checks, loudness, safe zones, platform versions, cover frames |
@@ -51,6 +52,7 @@ python -m reelkit render timeline.json --out reel.mp4            # 1080×1920, 3
 
 python -m reelkit lookbook clip.mp4 looks.jpg --center 0.5 0.3  # all 24 lighting looks on your frame
 python -m reelkit series clip.mp4 --out series.json --audio song.mp3   # '24 lighting setups' reel
+python -m reelkit angles clip.mp4 --out angles.json --cta-keyword ANGLES  # 'N camera angles' from one clip
 ```
 
 Chapter syntax: `"small words|Hero"`. Ending the hero with `~` gives the pink serif italic accent; ending it with `!` gives an accent-coloured hero.
@@ -70,10 +72,11 @@ reel-editor-skills/
 │   ├── hook-writer/           ← hooks, story arcs, chapter and end lines
 │   ├── church-reels/          ← church formats, sermon clipping, respect rules
 │   ├── talking-head/          ← someone talking to camera, takes, zoom cuts, B-roll
+│   ├── camera-angles/         ← shot sizes, angles, moves, virtual multicam, angles series
 │   ├── lighting-looks/        ← 24 lighting looks, relighting, the 'N looks' series format
 │   └── reel-delivery/         ← QA, loudness, versions, hand-off
-├── docs/                      ← knowledge base (01–16), see docs/README.md
-├── engine/reelkit/            ← python engine (analyze, audio, plan, render, text, fx, light)
+├── docs/                      ← knowledge base (01–17), see docs/README.md
+├── engine/reelkit/            ← python engine (analyze, audio, plan, render, text, fx, light, reframe)
 ├── templates/                 ← ready timelines per style (minimal, teaser, hype, church, talking)
 ├── fonts/                     ← bundled OFL fonts (Archivo Black, Montserrat, Lora, Anton, Inter)
 ├── scripts/                   ← setup.sh, install-skills.sh
@@ -90,6 +93,7 @@ reel-editor-skills/
 | **Warm Worship** | Dissolves, light leaks, bloom, scripture, gold accent | `templates/church-sunday-recap.json` |
 | **Talking Head Pro** | Zoom cuts, word-timed captions, B-roll | `templates/talking-head-sermon-clip.json` |
 | **Series / Lookbook** | One take relit 12–24 ways on the beat, numbered labels | `templates/lighting-series.json` |
+| **Angles series** | One clip → 17 virtual angles, numbered gold titles, checklist, call-to-action card | `templates/angles-series.json` |
 | **Quote overlay** | Dark overlay, centred quote, soft dissolve | `templates/quote-overlay.json` |
 
 ## Principles
